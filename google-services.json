@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "280677033349",
+    "project_id": "chat-14v88",
+    "storage_bucket": "chat-14v88.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:280677033349:android:e42319a1f7ba847a9790ec",
+        "android_client_info": {
+          "package_name": "app.amogus.chat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBaVOhYIJszNduRz6CLr4dqozD6gHNUynQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
