@@ -221,6 +221,8 @@
         .status.dnd::before { color: var(--danger); }
         .status.sleep::before { content: ''; margin: 0; }
         .release-btn { max-width: 100%; white-space: normal; word-break: break-all; }
+        body.house-chat #verify-btn { display: none; }
+        #verify-note { margin-bottom: 8px; }
     </style>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#121624">
@@ -299,7 +301,10 @@
                             <span id="user-avatar" class="user-avatar"></span>
                             <span id="current-user"></span>
                         </button>
-                        <button id="donate-btn" class="btn donate-btn">Пожертвовать</button>
+                        <div class="account-actions">
+                            <button id="donate-btn" class="btn donate-btn">Пожертвовать</button>
+                            <button id="verify-btn" class="btn btn-success">Проверить</button>
+                        </div>
                         <div class="account-actions">
                             <button id="switch-btn" class="btn">Сменить аккаунт</button>
                             <button id="logout-btn" class="btn btn-danger">Выйти</button>
@@ -453,6 +458,25 @@
                 <p class="profile-username">Что присылать из этого чата:</p>
                 <div id="notify-list"></div>
                 <button id="notify-close" class="btn">Готово</button>
+            </div>
+        </div>
+    </div>
+    <div id="verify-overlay" class="profile-overlay" style="display: none;">
+        <div class="auth-container">
+            <div class="auth-header"><h2>Проверка на человека</h2></div>
+            <div class="auth-body">
+                <div id="verify-step-phone">
+                    <p class="profile-username">Введите свою почту. На неё придёт код.</p>
+                    <input type="email" id="verify-email" class="form-control" autocomplete="email" placeholder="name@gmail.com">
+                    <button id="verify-send" class="btn btn-success settings-btn">Получить код</button>
+                </div>
+                <div id="verify-step-code" style="display: none;">
+                    <p class="profile-username">Введите шестизначный код из письма (проверьте и «Спам»)</p>
+                    <input type="text" id="verify-code" class="form-control" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+                    <button id="verify-check" class="btn btn-success settings-btn">Подтвердить</button>
+                </div>
+                <div id="verify-note" class="error"></div>
+                                <button id="verify-close" class="btn settings-btn">Закрыть</button>
             </div>
         </div>
     </div>
@@ -785,6 +809,10 @@
                 });
                 $('notify-close').addEventListener('click', () => $('notify-overlay').style.display = 'none');
                 ['chats', 'settings', 'profile'].forEach(tab => $(`tab-btn-${tab}`).addEventListener('click', () => this.showTab(tab)));
+                $('verify-btn').addEventListener('click', () => this.openVerify());
+                $('verify-send').addEventListener('click', () => this.sendCode());
+                $('verify-check').addEventListener('click', () => this.checkCode());
+                $('verify-close').addEventListener('click', () => $('verify-overlay').style.display = 'none');
                 $('call-end').addEventListener('click', () => this.leaveSession());
                 $('call-mic').addEventListener('click', () => this.voiceCall?.toggleMic());
                 window.addEventListener('pagehide', () => this.leaveSession());
@@ -911,7 +939,7 @@
                 this.leaveSession();
                 this.house.leave();
                 $('incoming').style.display = $('invite-banner').style.display = $('person-overlay').style.display = 'none';
-                ['group-overlay', 'invite-overlay', 'members-overlay', 'accounts-overlay', 'gs-overlay', 'donate-overlay', 'notify-overlay'].forEach(id => $(id).style.display = 'none');
+                ['group-overlay', 'invite-overlay', 'members-overlay', 'accounts-overlay', 'gs-overlay', 'donate-overlay', 'verify-overlay', 'notify-overlay'].forEach(id => $(id).style.display = 'none');
                 this.state.currentUser = null;
                 this.messagesContainer.innerHTML = '';
                 this.chatList.innerHTML = '';
@@ -2623,6 +2651,55 @@
                 for (let i = 0; i < parts.count; i++) {
                     await deleteDoc(doc(db, 'releaseFiles', parts.id, 'chunks', String(i)));
                 }
+            }
+            
+            // ---- Проверка по почте: код отправляет и проверяет Worker ----
+            async openVerify() {
+                $('verify-step-phone').style.display = '';
+                $('verify-step-code').style.display = 'none';
+                $('verify-note').textContent = '';
+                $('verify-email').value = $('verify-code').value = '';
+                $('verify-overlay').style.display = 'flex';
+                try {
+                    if ((await getDoc(doc(db, 'verified', this.state.currentUser.uid))).exists()) {
+                        $('verify-step-phone').style.display = 'none';
+                        $('verify-note').textContent = '✅ Вы уже прошли проверку';
+                    }
+                } catch (error) {
+                    console.warn(error);
+                }
+            }
+            
+            async emailRequest(body, button) {
+                button.disabled = true;
+                $('verify-note').textContent = 'Подождите...';
+                let ok = false;
+                try {
+                    const response = await fetch(PUSH_URL, { method: 'POST',
+                        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await auth.currentUser.getIdToken()}` },
+                        body: JSON.stringify(body) });
+                    $('verify-note').textContent = await response.text();
+                    ok = response.ok;
+                } catch (error) {
+                    $('verify-note').textContent = 'Нет связи с сервером';
+                }
+                button.disabled = false;
+                return ok;
+            }
+            
+            async sendCode() {
+                const address = $('verify-email').value.trim();
+                if (!await this.emailRequest({ email: 'send', address }, $('verify-send'))) return;
+                $('verify-step-phone').style.display = 'none';
+                $('verify-step-code').style.display = '';
+            }
+            
+            async checkCode() {
+                const code = $('verify-code').value.trim();
+                if (!/^\d{6}$/.test(code)) return void ($('verify-note').textContent = 'Нужно 6 цифр');
+                if (!await this.emailRequest({ email: 'check', code }, $('verify-check'))) return;
+                $('verify-step-code').style.display = 'none';
+                $('verify-note').textContent = '✅ Проверка пройдена';
             }
             
             makeText(text) {
