@@ -223,6 +223,20 @@
         .release-btn { max-width: 100%; white-space: normal; word-break: break-all; }
         body.house-chat #verify-btn { display: none; }
         #verify-note { margin-bottom: 8px; }
+        .react-box { border-bottom: 1px solid var(--line); margin-bottom: 4px; padding-bottom: 4px; }
+        .react-row { display: flex; gap: 2px; }
+        .react-btn { width: 38px; height: 38px; flex-shrink: 0; padding: 0; border: none; border-radius: 50%; background: none; font-size: 22px; cursor: pointer; }
+        .react-btn:hover { background: var(--raised); }
+        .react-all { width: 266px; max-height: 220px; grid-template-columns: repeat(7, 38px); overflow-y: auto; overscroll-behavior: contain; }
+        .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; white-space: normal; }
+        .chip { padding: 2px 9px; border: 1px solid rgba(127,140,170,.4); border-radius: 999px; background: rgba(0,0,0,.18); color: inherit; font-size: 14px; cursor: pointer; }
+        .chip.mine { background: #2f6fd6; border-color: #fff; color: #fff; }
+        .quote { margin-bottom: 4px; padding: 3px 8px; border-left: 3px solid currentColor; border-radius: 6px; background: rgba(0,0,0,.12); font-size: 13px; cursor: pointer; white-space: normal; }
+        .quote .chat-item-last { max-width: 240px; color: inherit; opacity: .8; font-size: 13px; }
+        .reply-bar { align-items: center; gap: 8px; padding: 6px 12px; border-top: 1px solid var(--line); font-size: 14px; }
+        #reply-text { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+        .back-close { border: none; background: none; font-size: 18px; cursor: pointer; }
+        .message-row.flash .message { outline: 3px solid #ffd21f; }
     </style>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#121624">
@@ -335,6 +349,10 @@
                         <div id="channel-bar" class="channel-bar" style="display: none;"></div>
                         <div class="messages-container" id="messages-container"></div>
                         <div class="emoji-bar" data-target="message-input"><button type="button" class="emoji-btn">😂</button><button type="button" class="emoji-btn">🤣</button><button type="button" class="emoji-btn">💀</button><button type="button" class="emoji-btn">😭</button><button type="button" class="emoji-btn">❤️</button><button type="button" class="emoji-btn">🔥</button><button type="button" class="emoji-btn">👍</button><button type="button" class="emoji-btn">😎</button></div>
+                        <div id="reply-bar" class="reply-bar" style="display: none;">
+                            <div id="reply-text"></div>
+                            <button id="reply-cancel" class="back-close" title="Отменить ответ">✕</button>
+                        </div>
                         <div id="voice-bar" class="voice-bar" style="display: none;">
                             <span id="voice-status"></span>
                             <audio id="voice-preview" controls></audio>
@@ -813,6 +831,7 @@
                 $('verify-send').addEventListener('click', () => this.sendCode());
                 $('verify-check').addEventListener('click', () => this.checkCode());
                 $('verify-close').addEventListener('click', () => $('verify-overlay').style.display = 'none');
+                $('reply-cancel').addEventListener('click', () => { this.replyTo = null; this.showReply(); });
                 $('call-end').addEventListener('click', () => this.leaveSession());
                 $('call-mic').addEventListener('click', () => this.voiceCall?.toggleMic());
                 window.addEventListener('pagehide', () => this.leaveSession());
@@ -1538,9 +1557,14 @@
             }
             
             showMessages(messages) {
+                const box = this.messagesContainer;
+                const top = box.scrollTop;
+                const reading = box.scrollHeight - top - box.clientHeight > 40 &&
+                    this.shownMessages.at?.(-1)?.ref.path === messages.at(-1)?.ref.path;
                 this.shownMessages = messages;
-                this.messagesContainer.innerHTML = '';
+                box.innerHTML = '';
                 messages.forEach(msg => this.renderMessage(msg));
+                if (reading) box.scrollTop = top;
             }
             
             // Профиль по неизменному имени пользователя
@@ -1714,7 +1738,7 @@
             permsOf(group, channel) {
                 const own = group.perms?.[channel || 'general'] || {};
                 const media = group.allowMedia !== false;
-                return { write: true, photo: media, file: media, voice: media, emoji: true, talk: true, ...own };
+                return { write: true, photo: media, file: media, voice: media, emoji: true, talk: true, reactions: true, ...own };
             }
             
             // Владельцу и админам можно всё
@@ -1775,7 +1799,7 @@
                 const voice = type === 'call' || type === 'room';
                 const perms = this.permsOf(group, id);
                 const labels = { write: 'Писать сообщения', photo: 'Отправлять фото', file: 'Отправлять файлы',
-                    voice: 'Отправлять голосовые', emoji: 'Эмодзи', talk: 'Говорить в звонке' };
+                    voice: 'Отправлять голосовые', emoji: 'Эмодзи', reactions: 'Реакции', talk: 'Говорить в звонке' };
                 const list = $('gs-list');
                 list.innerHTML = '';
                 const check = (text, on, change) => {
@@ -2321,6 +2345,8 @@
             }
             
             open(chat) {
+                this.replyTo = null;
+                $('reply-bar').style.display = 'none';
                 this.closeMenu();
                 this.discardVoice();
                 this.audioCache.clear();
@@ -2702,6 +2728,90 @@
                 $('verify-note').textContent = '✅ Проверка пройдена';
             }
             
+// ---- Ответы и реакции ----
+            reactionsOn(chat = this.activeChat) {
+                if (chat?.col !== 'groups') return true;
+                const group = this.groups.find(g => g.id === chat.id);
+                return !!group && this.permsOf(group, chat.channel).reactions !== false;
+            }
+            
+            toggleReaction(msg, emoji) {
+                if (!this.reactionsOn()) return;
+                const me = this.state.currentUser.uid;
+                updateDoc(msg.ref, { [`reactions.${me}`]: msg.reactions?.[me] === emoji ? deleteField() : emoji })
+                    .catch(e => this.showError(e));
+            }
+            
+            // Ряд популярных реакций и стрелка, открывающая все эмодзи
+            reactionPicker(msg, place) {
+                const box = this.makeElement('div', 'react-box');
+                const make = (emoji) => {
+                    const button = this.makeElement('button', 'react-btn', emoji);
+                    button.addEventListener('click', () => {
+                        this.closeMenu();
+                        this.toggleReaction(msg, emoji);
+                    });
+                    return button;
+                };
+                const row = this.makeElement('div', 'react-row');
+                ['👍', '❤️', '😂', '🔥', '😭', '💀'].forEach(emoji => row.appendChild(make(emoji)));
+                const more = this.makeElement('button', 'react-btn', '▼');
+                const all = this.makeElement('div', 'react-all');
+                all.style.display = 'none';
+                EMOJI.forEach(emoji => all.appendChild(make(emoji)));
+                more.addEventListener('click', () => {
+                    all.style.display = all.style.display === 'none' ? 'grid' : 'none';
+                    place();
+                });
+                row.appendChild(more);
+                box.appendChild(row);
+                box.appendChild(all);
+                return box;
+            }
+            
+            reactionChips(msg) {
+                const list = Object.values(msg.reactions || {}).filter(Boolean);
+                if (!list.length || !this.reactionsOn()) return null;
+                const counts = list.reduce((all, emoji) => all.set(emoji, (all.get(emoji) || 0) + 1), new Map());
+                const box = this.makeElement('div', 'chips');
+                const mine = msg.reactions[this.state.currentUser.uid];
+                counts.forEach((count, emoji) => {
+                    const chip = this.makeElement('button', emoji === mine ? 'chip mine' : 'chip', `${emoji} ${count}`);
+                    chip.addEventListener('click', (e) => { if (!e.defaultPrevented) this.toggleReaction(msg, emoji); });
+                    box.appendChild(chip);
+                });
+                return box;
+            }
+            
+            startReply(msg) {
+                this.replyTo = { id: msg.ref.path, sender: msg.sender, text: String(msg.text).slice(0, 100) };
+                this.showReply();
+                this.messageInput.focus();
+            }
+            
+            showReply() {
+                const bar = $('reply-bar');
+                bar.style.display = this.replyTo ? 'flex' : 'none';
+                if (this.replyTo) {
+                    $('reply-text').textContent = `↩ ${this.nameOf(this.profileOf(this.replyTo.sender))}: ${this.replyTo.text}`;
+                }
+            }
+            
+            quote(reply) {
+                const box = this.makeElement('div', 'quote');
+                box.appendChild(this.makeElement('b', '', this.nameOf(this.profileOf(reply.sender))));
+                box.appendChild(this.makeElement('div', 'chat-item-last', reply.text));
+                box.addEventListener('click', (e) => {
+                    if (e.defaultPrevented) return;
+                    const row = [...this.messagesContainer.children].find(r => r.dataset.id === reply.id);
+                    if (!row) return;
+                    row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                    row.classList.add('flash');
+                    setTimeout(() => row.classList.remove('flash'), 1200);
+                });
+                return box;
+            }
+            
             makeText(text) {
                 const box = this.makeElement('div', '');
                 String(text).split(/([#&][A-Za-z0-9_]+)/).forEach((part, i) => {
@@ -2877,6 +2987,7 @@
                     });
                     this.messageMenu.appendChild(button);
                 };
+                if (this.can('write')) add('Ответить', () => this.startReply(msg));
                 if (!msg.file && !msg.parts) add('Копировать', () => navigator.clipboard.writeText(msg.text)
                     .catch(() => notify('Не удалось скопировать')));
                 if (!msg.file && !msg.parts && (own || admin)) add('Изменить', () => this.editMessage(msg, chat));
@@ -2884,9 +2995,13 @@
                     this.isManager(this.groups.find(g => g.id === chat.id));
                 if (own || admin || manager || chat?.col === 'chats') add('Удалить', () => this.deleteMessage(msg, chat));
                 
+                const place = () => {
+                    this.messageMenu.style.left = `${Math.max(5, Math.min(x, window.innerWidth - this.messageMenu.offsetWidth - 5))}px`;
+                    this.messageMenu.style.top = `${Math.max(5, Math.min(y, window.innerHeight - this.messageMenu.offsetHeight - 5))}px`;
+                };
+                if (this.reactionsOn()) this.messageMenu.prepend(this.reactionPicker(msg, place));
                 this.messageMenu.style.display = 'flex';
-                this.messageMenu.style.left = `${Math.min(x, window.innerWidth - this.messageMenu.offsetWidth - 5)}px`;
-                this.messageMenu.style.top = `${Math.min(y, window.innerHeight - this.messageMenu.offsetHeight - 5)}px`;
+                place();
             }
             
             makeContent(msg) {
@@ -3169,9 +3284,13 @@
                     if (!e.defaultPrevented) this.openPerson(profile.username);
                 });
                 messageEl.appendChild(sender);
+                if (msg.reply) messageEl.appendChild(this.quote(msg.reply));
                 messageEl.appendChild(this.makeContent(msg));
                 messageEl.appendChild(this.makeElement('div', 'message-time', (msg.edited ? 'изменено ' : '') + formatTime(new Date(msg.time))));
+                const chips = this.reactionChips(msg);
+                if (chips) messageEl.appendChild(chips);
                 this.bindMenu(messageEl, msg);
+                row.dataset.id = msg.ref.path;
                 
                 row.appendChild(this.makeAvatar(profile));
                 row.appendChild(messageEl);
@@ -3203,8 +3322,12 @@
                     notify(right === 'write' && this.can('write', chat) ? 'Эмодзи здесь запрещены' : 'Это здесь запрещено');
                     return;
                 }
+                const reply = this.replyTo;
+                this.replyTo = null;
+                this.showReply();
                 const message = {
                     sender: this.state.currentUser.username,
+                    ...(reply ? { reply } : {}),
                     ...content,
                     time: serverTimestamp()
                 };
