@@ -220,6 +220,7 @@
         .hint { white-space: normal; }
         .status.dnd::before { color: var(--danger); }
         .status.sleep::before { content: ''; margin: 0; }
+        .release-btn { max-width: 100%; white-space: normal; word-break: break-all; }
     </style>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#121624">
@@ -544,7 +545,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
         import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-        import { getFirestore, collection, doc, getDoc, getDocs, deleteDoc, limit, setDoc, updateDoc, writeBatch, runTransaction, deleteField, increment, arrayUnion, arrayRemove, query, where, orderBy, limitToLast, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+        import { getFirestore, collection, doc, getDoc, getDocs, deleteDoc, limit, setDoc, updateDoc, writeBatch, runTransaction, deleteField, increment, arrayUnion, arrayRemove, query, where, orderBy, limitToLast, onSnapshot, serverTimestamp, Bytes } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
         // Каждый привязанный аккаунт хранит свой вход отдельно, пароли не сохраняются
         const SLOT = localStorage.getItem('activeAccount') || 'main';
@@ -1008,7 +1009,7 @@
                 this.globalMessages = [];
                 this.globalChannel = 'chat';
                 this.showTab('chats');
-                this.feeds = { announcements: [], memes: [] };
+                this.feeds = { announcements: [], memes: [], releases: [] };
                 this.myRead = {};
                 this.shownMessages = [];
                 this.globalReadAt = null;
@@ -1036,7 +1037,7 @@
                         this.markRead();
                     }, (error) => this.showError(error)));
                     
-                    ['announcements', 'memes'].forEach(id => {
+                    ['announcements', 'memes', 'releases'].forEach(id => {
                         this.listeners.push(onSnapshot(query(collection(db, id), orderBy('time'), limitToLast(200)), (snapshot) => {
                             this.feeds[id] = this.readMessages(snapshot);
                             // в первый раз всё старое считается прочитанным
@@ -1691,7 +1692,7 @@
             // Владельцу и админам можно всё
             can(key, chat = this.activeChat) {
                 // в объявления пишет только админ
-                if (!chat) return this.globalChannel !== 'announcements' || this.state.currentUser.username === ADMIN;
+                if (!chat) return !['announcements', 'releases'].includes(this.globalChannel) || this.state.currentUser.username === ADMIN;
                 if (chat.col !== 'groups') return true;
                 const group = this.groups.find(g => g.id === chat.id);
                 if (!group) return false;
@@ -2179,7 +2180,7 @@
             
             renderGlobalChannels(bar) {
                 bar.style.display = 'flex';
-                [['chat', '# чат'], ['announcements', '📢 объявления'], ['memes', '🖼️ мемы']].forEach(([id, label]) => {
+                [['chat', '# чат'], ['announcements', '📢 объявления'], ['memes', '🖼️ мемы'], ['releases', '🚀 релизы']].forEach(([id, label]) => {
                     const button = this.makeElement('button', id === this.globalChannel ? 'channel-btn active' : 'channel-btn', label);
                     button.addEventListener('click', () => this.openGlobal(id));
                     const count = id !== this.globalChannel && this.sectionUnread(id);
@@ -2557,6 +2558,73 @@
                     ? ['status online', 'в сети'] : ['status', 'не в сети'];
             }
             
+// ---- Релизы: файлы до 25 МБ хранятся в базе частями ----
+            async uploadRelease(file) {
+                if (file.size > 25 * 1024 * 1024) return notify('Файл слишком большой: максимум 25 МБ');
+                if (!file.size) return notify('Файл пустой');
+                if (this.uploading) return notify('Дождитесь окончания прошлой загрузки');
+                this.uploading = true;
+                const size = 900000, count = Math.ceil(file.size / size);
+                const id = doc(collection(db, 'releaseFiles')).id;
+                try {
+                    for (let i = 0; i < count; i++) {
+                        this.messageInput.placeholder = `Загрузка файла: ${Math.round(i / count * 100)}%`;
+                        const part = new Uint8Array(await file.slice(i * size, (i + 1) * size).arrayBuffer());
+                        await setDoc(doc(db, 'releaseFiles', id, 'chunks', String(i)), { data: Bytes.fromUint8Array(part) });
+                    }
+                    const name = file.name.slice(-100);
+                    const ref = doc(collection(db, 'releases'));
+                    await setDoc(ref, { sender: this.state.currentUser.username, text: `📦 ${name}`, time: serverTimestamp(),
+                        parts: { id, name, size: file.size, count } });
+                    this.sendPush({ path: ref.path });
+                } catch (error) {
+                    this.showError(error);
+                }
+                this.uploading = false;
+                this.applyPerms();
+            }
+            
+            async downloadRelease(parts, button) {
+                if (button.disabled) return;
+                button.disabled = true;
+                const label = button.textContent;
+                try {
+                    const chunks = [];
+                    for (let i = 0; i < parts.count; i++) {
+                        button.textContent = `Скачивание: ${Math.round(i / parts.count * 100)}%`;
+                        const data = (await getDoc(doc(db, 'releaseFiles', parts.id, 'chunks', String(i)))).data();
+                        if (!data) throw new Error('Часть файла не найдена');
+                        chunks.push(data.data);
+                    }
+                    if (NATIVE) {
+                        // в приложении файл сохраняется через системное окно «Поделиться»
+                        const { Filesystem, Share } = window.Capacitor.Plugins;
+                        const target = { path: parts.name.replace(/[\\/]/g, '_'), directory: 'CACHE' };
+                        for (let i = 0; i < chunks.length; i++) {
+                            await Filesystem[i ? 'appendFile' : 'writeFile']({ ...target, data: chunks[i].toBase64() });
+                        }
+                        await Share.share({ files: [(await Filesystem.getUri(target)).uri] });
+                    } else {
+                        const link = document.createElement('a');
+                        link.href = URL.createObjectURL(new Blob(chunks.map(c => c.toUint8Array())));
+                        link.download = parts.name;
+                        link.click();
+                        setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+                    }
+                    button.textContent = label;
+                } catch (error) {
+                    button.textContent = label;
+                    this.showError(error);
+                }
+                button.disabled = false;
+            }
+            
+            async deleteParts(parts) {
+                for (let i = 0; i < parts.count; i++) {
+                    await deleteDoc(doc(db, 'releaseFiles', parts.id, 'chunks', String(i)));
+                }
+            }
+            
             makeText(text) {
                 const box = this.makeElement('div', '');
                 String(text).split(/([#&][A-Za-z0-9_]+)/).forEach((part, i) => {
@@ -2636,7 +2704,7 @@
             }
             
             globalTotal() {
-                return ['chat', 'announcements', 'memes'].reduce((sum, id) => sum + this.sectionUnread(id), 0);
+                return ['chat', 'announcements', 'memes', 'releases'].reduce((sum, id) => sum + this.sectionUnread(id), 0);
             }
             
             // Непрочитанные в группе: по разделам, которые вам видны
@@ -2732,9 +2800,9 @@
                     });
                     this.messageMenu.appendChild(button);
                 };
-                if (!msg.file) add('Копировать', () => navigator.clipboard.writeText(msg.text)
+                if (!msg.file && !msg.parts) add('Копировать', () => navigator.clipboard.writeText(msg.text)
                     .catch(() => notify('Не удалось скопировать')));
-                if (!msg.file && (own || admin)) add('Изменить', () => this.editMessage(msg, chat));
+                if (!msg.file && !msg.parts && (own || admin)) add('Изменить', () => this.editMessage(msg, chat));
                 const manager = chat?.col === 'groups' &&
                     this.isManager(this.groups.find(g => g.id === chat.id));
                 if (own || admin || manager || chat?.col === 'chats') add('Удалить', () => this.deleteMessage(msg, chat));
@@ -2745,6 +2813,14 @@
             }
             
             makeContent(msg) {
+                if (msg.parts) {
+                    const button = this.makeElement('button', 'btn release-btn',
+                        `⬇️ ${msg.parts.name} (${(msg.parts.size / 1048576).toFixed(1)} МБ)`);
+                    button.addEventListener('click', (e) => {
+                        if (!e.defaultPrevented) this.downloadRelease(msg.parts, button);
+                    });
+                    return button;
+                }
                 const file = msg.file;
                 if (!file) return this.makeText(msg.text);
                 if (file.type === 'audio' && /^data:audio\/(webm|mp4);base64,/.test(file.data)) {
@@ -2800,6 +2876,10 @@
                 // Запоминаем чат: пока файл читается, пользователь может переключиться
                 const chat = this.activeChat;
                 const channel = this.globalChannel;
+                if (!chat && channel === 'releases') {
+                    if (this.state.currentUser.username === ADMIN) this.uploadRelease(file);
+                    return;
+                }
                 if (!chat && this.state.currentUser.username !== ADMIN && !(channel === 'memes' && isImage)) return;
                 if (!isImage && file.size > 500 * 1024) {
                     notify('Файл слишком большой: максимум 500 КБ');
@@ -2963,6 +3043,7 @@
             async deleteMessage(msg, chat) {
                 if (!await ask('Удалить сообщение?')) return;
                 try {
+                    if (msg.parts) await this.deleteParts(msg.parts);
                     await deleteDoc(msg.ref);
                     if (chat) await this.updatePreview(chat);
                 } catch (error) {
@@ -2988,6 +3069,9 @@
                 const chat = this.activeChat;
                 if (!await ask('Удалить всю историю этого чата у всех участников?')) return;
                 try {
+                    if (!chat && this.globalChannel === 'releases') {
+                        for (const msg of this.feeds.releases) if (msg.parts) await this.deleteParts(msg.parts);
+                    }
                     await this.wipe(chat ? this.messagesOf(chat) : this.globalRef());
                     if (chat && [...this.chats, ...this.groups].some(c => c.id === chat.id)) {
                         await this.updatePreview(chat);
