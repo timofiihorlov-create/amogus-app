@@ -160,7 +160,7 @@
         .profile-overlay { z-index: 17; }
         body.house-chat #chat-page { position: fixed; z-index: 16; top: 0; right: 0; bottom: 0; width: min(440px, 100%); max-width: none; height: auto; margin: 0; padding: 0; }
         body.house-chat #chat-page .chat-container { border-radius: 0; padding-top: calc(52px + env(safe-area-inset-top)); padding-bottom: env(safe-area-inset-bottom); }
-        body.house-chat #house-chat-close { display: inline-flex; position: fixed; z-index: 16; top: calc(5px + env(safe-area-inset-top)); right: 8px; }
+        body.house-chat #house-chat-close { display: block; position: fixed; z-index: 16; top: calc(5px + env(safe-area-inset-top)); left: calc(100% - min(440px, 100%) + 8px); transform: none; }
         body.house-chat .chat-header h2, body.house-chat #current-user, body.house-chat .account-actions, body.house-chat .site-link { display: none; }
         body.house-chat .sidebar { width: 100%; border-right: none; }
         body.house-chat .conversation { display: none; }
@@ -195,7 +195,6 @@
         #emoji-picker .emoji-btn { min-width: 0; height: 40px; font-size: 24px; }
         .donate-btn { min-height: 32px; padding: 4px 12px; font-size: 13px; background: #ffd21f; color: #2b2100; flex-shrink: 0; }
         .donate-header { position: relative; }
-        .donate-back { position: absolute; left: 8px; top: 8px; width: 42px; height: 42px; border: none; background: none; font-size: 24px; cursor: pointer; }
         .donate-text { text-align: center; line-height: 1.45; }
         .donate-address { width: 100%; margin-bottom: 10px; padding: 14px; border: 2px dashed #ffd21f; border-radius: 14px; background: var(--hull); font-family: monospace; font-size: 15px; word-break: break-all; cursor: pointer; user-select: text; }
 .site-link { white-space: nowrap; flex-shrink: 0; }
@@ -237,6 +236,16 @@
         #reply-text { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
         .back-close { border: none; background: none; font-size: 18px; cursor: pointer; }
         .message-row.flash .message { outline: 3px solid #ffd21f; }
+        .win-back { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; padding: 0; border: none; border-radius: 50%; background: none; color: inherit; font-size: 24px; line-height: 1; cursor: pointer; }
+        .win-back:hover, .win-back:focus-visible { background: rgba(255,255,255,.1); }
+        .win-back:disabled { opacity: .4; }
+        .auth-header { position: relative; }
+        .auth-header:has(.win-back) { min-height: 58px; }
+        .auth-header:has(.win-back) h2 { padding: 0 42px; }
+        .profile-overlay .auth-header { position: sticky; top: 0; z-index: 2; }
+        #big-map > .win-back { top: calc(10px + env(safe-area-inset-top)); transform: none; z-index: 1; background: rgba(20,27,48,.85); }
+        .settings-head { position: relative; display: flex; align-items: center; justify-content: center; min-height: 42px; }
+        .settings-head .win-back { left: -10px; }
     </style>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#121624">
@@ -388,18 +397,18 @@
         <div id="house-emojis" style="display: none;"></div>
         <canvas id="mini-map" style="display: none;"></canvas>
         <div id="big-map" style="display: none;">
+            <button id="map-close" class="win-back" title="Назад" aria-label="Назад">←</button>
             <canvas id="big-canvas"></canvas>
             <div class="profile-actions">
                 <button id="map-mark" class="btn">📍 Поставить метку</button>
-                <button id="map-close" class="btn btn-danger">Закрыть</button>
             </div>
         </div>
         <div id="settings" style="display: none;">
+            <div class="settings-head"><button id="settings-close" class="win-back" title="Назад" aria-label="Назад">←</button><b>Настройки</b></div>
             <label>Голосовой чат: <span id="set-voice-value"></span><input type="range" id="set-voice" min="0" max="200" step="5"></label>
             <label>Фоновая музыка: <span id="set-music-value"></span><input type="range" id="set-music" min="0" max="200" step="5"></label>
             <label class="check"><input type="checkbox" id="set-emoji"> Отключить эмодзи в комнате</label>
             <small>Музыка: Wikimedia Commons; US Air Force Band; Kevin MacLeod (CC BY, incompetech.com)</small>
-            <button id="settings-close" class="btn">Готово</button>
         </div>
         <div id="house-actions"></div>
         <div id="joystick"><div id="joystick-knob"></div></div>
@@ -420,15 +429,15 @@
         </div>
     </div>
 
-    <button id="house-chat-close" class="btn btn-danger">✕ Закрыть чат</button>
+    <button id="house-chat-close" class="win-back" title="Назад к комнате" aria-label="Назад к комнате">←</button>
     <button id="call-pill" class="btn btn-success">📞 Идёт звонок, открыть</button>
     <div id="invite-banner" class="incoming" style="display: none;"></div>
     <div id="person-overlay" class="profile-overlay" style="display: none;">
         <div class="auth-container">
-            <div class="auth-header"><h2 id="person-title"></h2></div>
+            <div class="auth-header">
+                <button id="person-close" class="win-back" title="Назад" aria-label="Назад">←</button><h2 id="person-title"></h2></div>
             <div class="auth-body">
                 <div id="person-body"></div>
-                <button id="person-close" class="btn">Закрыть</button>
             </div>
         </div>
     </div>
@@ -446,11 +455,11 @@
     </div>
     <div id="gs-overlay" class="profile-overlay" style="display: none;">
         <div class="auth-container">
-            <div class="auth-header"><h2>Права участников</h2></div>
+            <div class="auth-header">
+                <button id="gs-close" class="win-back" title="Назад" aria-label="Назад">←</button><h2>Права участников</h2></div>
             <div class="auth-body">
                 <select id="gs-channel" class="form-control"></select>
                 <div id="gs-list"></div>
-                <button id="gs-close" class="btn">Готово</button>
             </div>
         </div>
     </div>
@@ -458,7 +467,7 @@
     <div id="donate-overlay" class="profile-overlay" style="display: none;">
         <div class="auth-container">
             <div class="auth-header donate-header">
-                <button id="donate-back" class="donate-back" title="Назад">←</button>
+                <button id="donate-back" class="win-back" title="Назад" aria-label="Назад">←</button>
                 <h2>Пожертвовать</h2>
             </div>
             <div class="auth-body">
@@ -470,18 +479,19 @@
     </div>
     <div id="notify-overlay" class="profile-overlay" style="display: none;">
         <div class="auth-container">
-            <div class="auth-header"><h2>Уведомления</h2></div>
+            <div class="auth-header">
+                <button id="notify-close" class="win-back" title="Назад" aria-label="Назад">←</button><h2>Уведомления</h2></div>
             <div class="auth-body">
                 <button id="notify-enable" class="btn btn-success"></button>
                 <p class="profile-username">Что присылать из этого чата:</p>
                 <div id="notify-list"></div>
-                <button id="notify-close" class="btn">Готово</button>
             </div>
         </div>
     </div>
     <div id="verify-overlay" class="profile-overlay" style="display: none;">
         <div class="auth-container">
-            <div class="auth-header"><h2>Проверка на человека</h2></div>
+            <div class="auth-header">
+                <button id="verify-close" class="win-back" title="Назад" aria-label="Назад">←</button><h2>Проверка на человека</h2></div>
             <div class="auth-body">
                 <div id="verify-step-phone">
                     <p class="profile-username">Введите свою почту. На неё придёт код.</p>
@@ -494,7 +504,6 @@
                     <button id="verify-check" class="btn btn-success settings-btn">Подтвердить</button>
                 </div>
                 <div id="verify-note" class="error"></div>
-                                <button id="verify-close" class="btn settings-btn">Закрыть</button>
             </div>
         </div>
     </div>
@@ -502,19 +511,20 @@
 
     <div id="accounts-overlay" class="profile-overlay" style="display: none;">
         <div class="auth-container">
-            <div class="auth-header"><h2>Аккаунты</h2></div>
+            <div class="auth-header">
+                <button id="accounts-close" class="win-back" title="Назад" aria-label="Назад">←</button><h2>Аккаунты</h2></div>
             <div class="auth-body">
                 <div id="accounts-list" class="profile-actions"></div>
                 <div class="profile-actions">
                     <button id="account-add" class="btn btn-success">Привязать новый аккаунт</button>
-                    <button id="accounts-close" class="btn">Закрыть</button>
                 </div>
             </div>
         </div>
     </div>
     <div id="group-overlay" class="profile-overlay" style="display: none;">
         <div class="auth-container">
-            <div class="auth-header"><h2 id="group-heading">Новая группа</h2></div>
+            <div class="auth-header">
+                <button id="group-cancel" class="win-back" title="Назад" aria-label="Назад">←</button><h2 id="group-heading">Новая группа</h2></div>
             <div class="auth-body">
                 <div id="group-preview" class="profile-photo"></div>
                 <div class="profile-actions">
@@ -532,7 +542,6 @@
                 </div>
                 <div class="profile-actions">
                     <button id="group-create" class="btn btn-success">Создать</button>
-                    <button id="group-cancel" class="btn">Отмена</button>
                 </div>
                 <div id="group-error" class="error"></div>
             </div>
@@ -540,29 +549,30 @@
     </div>
     <div id="members-overlay" class="profile-overlay" style="display: none;">
         <div class="auth-container">
-            <div class="auth-header"><h2>Участники</h2></div>
+            <div class="auth-header">
+                <button id="members-close" class="win-back" title="Назад" aria-label="Назад">←</button><h2>Участники</h2></div>
             <div class="auth-body">
                 <div id="members-list"></div>
                 <button id="members-channel" class="btn">Сделать группу каналом</button>
                 <button id="members-add" class="btn btn-success">Добавить участников</button>
-                <button id="members-close" class="btn">Закрыть</button>
             </div>
         </div>
     </div>
     <div id="invite-overlay" class="profile-overlay" style="display: none;">
         <div class="auth-container">
-            <div class="auth-header"><h2>Пригласить</h2></div>
+            <div class="auth-header">
+                <button id="invite-close" class="win-back" title="Назад" aria-label="Назад">←</button><h2>Пригласить</h2></div>
             <div class="auth-body">
                 <input type="search" id="invite-search" class="form-control" placeholder="Поиск по имени...">
                 <div id="invite-list"></div>
-                <button id="invite-close" class="btn">Закрыть</button>
             </div>
         </div>
     </div>
 
     <div id="account-overlay" class="profile-overlay" style="display: none;">
         <div class="auth-container">
-            <div class="auth-header"><h2 id="account-title"></h2></div>
+            <div class="auth-header">
+                <button id="account-close" class="win-back" title="Назад" aria-label="Назад">←</button><h2 id="account-title"></h2></div>
             <div class="auth-body">
                 <div id="account-note" class="about-text"></div>
                 <input type="text" id="account-name" class="form-control" maxlength="30" placeholder="Новый #" autocapitalize="off" autocomplete="off">
@@ -571,7 +581,6 @@
                 <input type="password" id="account-repeat" class="form-control" placeholder="Повторите новый пароль" autocomplete="new-password">
                 <div class="profile-actions">
                     <button id="account-ok" class="btn btn-success"></button>
-                    <button id="account-close" class="btn">Отмена</button>
                 </div>
                 <div id="account-error" class="error"></div>
             </div>
@@ -580,7 +589,8 @@
 
     <div id="profile-overlay" class="profile-overlay" style="display: none;">
         <div class="auth-container">
-            <div class="auth-header"><h2>Профиль</h2></div>
+            <div class="auth-header">
+                <button id="profile-close-btn" class="win-back" title="Назад" aria-label="Назад">←</button><h2>Профиль</h2></div>
             <div class="auth-body">
                 <div id="profile-photo" class="profile-photo"></div>
                 <div class="profile-actions">
@@ -595,7 +605,6 @@
                 <div class="emoji-bar" data-target="profile-name"><button type="button" class="emoji-btn">😂</button><button type="button" class="emoji-btn">🤣</button><button type="button" class="emoji-btn">💀</button><button type="button" class="emoji-btn">😭</button><button type="button" class="emoji-btn">❤️</button><button type="button" class="emoji-btn">🔥</button><button type="button" class="emoji-btn">👍</button><button type="button" class="emoji-btn">😎</button></div>
                 <div class="profile-actions">
                     <button id="profile-save-btn" class="btn btn-success">Сохранить</button>
-                    <button id="profile-close-btn" class="btn">Закрыть</button>
                 </div>
                 <div id="profile-error" class="error"></div>
             </div>
@@ -5341,11 +5350,10 @@ class House {
             const list = [];
             if (shown($('dialog'))) list.push(press('dialog-cancel'));
             if (shown($('emoji-picker')) || shown($('message-menu'))) list.push(outside);
-            const buttons = { 'call-overlay': 'call-min' };
             [...document.querySelectorAll('.profile-overlay')].reverse()
                 .filter(el => el.id !== 'dialog' && shown(el))
                 .forEach(el => list.push(() => {
-                    const close = buttons[el.id] && $(buttons[el.id]);
+                    const close = el.id === 'call-overlay' ? $('call-min') : el.querySelector('.win-back');
                     if (close) close.click();
                     else el.style.display = 'none';
                 }));
@@ -5365,8 +5373,9 @@ class House {
         let leaving = false;
         // две запасные записи снизу, чтобы «назад» на списке чатов не закрывал приложение сразу
         const fill = () => {
-            if (leaving || !shown($('chat-page'))) return;
-            for (let i = depth(); i < layers().length + 2; i++) history.pushState({ depth: i + 1 }, '');
+            const chat = shown($('chat-page')), open = layers().length;
+            if (leaving || !chat && !open) return;
+            for (let i = depth(); i < open + (chat ? 2 : 0); i++) history.pushState({ depth: i + 1 }, '');
         };
         function dialog(text, ok, cancel, action) {
             $('dialog-text').textContent = text;
