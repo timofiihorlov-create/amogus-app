@@ -611,6 +611,406 @@
         </div>
     </div>
 
+    <script>
+// ---- Языки ----
+// Ключ — русская фраза. Каждый новый текст оборачивайте в t('...') и добавляйте перевод сюда.
+(() => {
+    const EN = {"Откройте сайт по ссылке, которая начинается с https://":"Open the site with a link that starts with https://",
+"Имя пользователя уже занято":"This username is already taken",
+"Неверное имя пользователя или пароль":"Wrong username or password",
+"Слишком много попыток, попробуйте позже":"Too many attempts, try again later",
+"Нет соединения с интернетом":"No internet connection",
+"В Firebase не включён вход по email и паролю":"Email and password sign-in is not enabled in Firebase",
+"Ошибка: {0}":"Error: {0}",
+"Нажмите на адрес, чтобы скопировать":"Tap the address to copy it",
+"Скопировано ✓":"Copied ✓",
+"Скопируйте выделенный адрес вручную":"Copy the selected address manually",
+"Не удалось открыть фото":"Could not open the photo",
+" (сейчас)":" (current)",
+"Заполните все поля":"Fill in all the fields",
+"Имя должно быть не длиннее 30 символов":"The name must be at most 30 characters",
+"В имени пользователя можно использовать только английские буквы, цифры и _":"A username can only contain English letters, digits and _",
+"Пароли не совпадают":"Passwords do not match",
+"Пароль должен содержать минимум 6 символов":"The password must be at least 6 characters",
+"Вас выкинули из звонка":"You were removed from the call",
+"Вызов...":"Calling...",
+"Звонок отклонён":"Call declined",
+"Принять":"Accept",
+"Отклонить":"Decline",
+"Звонки недоступны из-за блокировки":"Calls are unavailable because of a block",
+"Присоединиться к звонку":"Join the call",
+"Войти в комнату":"Enter the room",
+"Завершить звонок":"End the call",
+"Закрыть комнату":"Close the room",
+"Групповой звонок":"Group call",
+"Обычный звонок":"Regular call",
+"Создать комнату":"Create a room",
+"Позвать в комнату":"Invite to a room",
+"Начать звонок может только владелец или админ группы":"Only the group owner or an admin can start a call",
+"В глобальной комнате":"In the global room",
+"В комнате {0} канала {1}":"In room {0} of channel {1}",
+"В комнате группы {0}":"In the room of group {0}",
+"✉️ Написать":"✉️ Message",
+"Пригласить":"Invite",
+"В комнате":"In the room",
+"Позвать":"Call in",
+"Отправлено":"Sent",
+"Пока некого пригласить":"Nobody to invite yet",
+"Комната уже закрыта":"The room is already closed",
+"🏠 {0} пригласил на карту «{1}» в глобальной комнате":"🏠 {0} invited you to the “{1}” map in the global room",
+"Отель":"Hotel",
+"Мегаполис":"Megapolis",
+"Город":"City",
+"📞 {0} звонит":"📞 {0} is calling",
+"🏠 {0} зовёт в комнату":"🏠 {0} invites you to a room",
+"{0} канала {1}":"{0} in {1}",
+"группы {0}":"in group {0}",
+"{0} {1} зовёт в {2} {3}":"{0} {1} invites you to a {2} {3}",
+"звонок":"call",
+"комнату":"room",
+"Текущий звонок оборвётся. Продолжить?":"The current call will end. Continue?",
+"владелец":"owner",
+"админ":"admin",
+"участник":"member",
+"{0} · заглушён для всех":"{0} · muted for everyone",
+"Включить у себя":"Unmute for me",
+"Замутить у себя":"Mute for me",
+"Размутить у всех":"Unmute for everyone",
+"Замутить у всех":"Mute for everyone",
+"Выкинуть на 5 мин":"Remove for 5 min",
+"Выкинуть навсегда":"Remove forever",
+"Выкинуть из звонка на 5 минут?":"Remove from the call for 5 minutes?",
+"Запретить звонки этому участнику навсегда?":"Ban this member from calls forever?",
+"Вам запрещён вход в звонки этой группы":"You are banned from this group's calls",
+"Ошибка Firebase: {0}":"Firebase error: {0}",
+"Удалённый аккаунт":"Deleted account",
+"Неизвестный":"Unknown",
+"Глобальный чат":"Global chat",
+"Все пользователи":"All users",
+"Участники":"Members",
+"Войти в дом":"Enter the house",
+"🏙️ Город":"🏙️ City",
+"🏨 Отель":"🏨 Hotel",
+"🌆 Мегаполис":"🌆 Megapolis",
+"Позвонить":"Call",
+"Группа":"Group",
+"Введите сообщение...":"Type a message...",
+"Писать здесь нельзя":"You can't write here",
+"общий":"general",
+"Вся группа":"Whole group",
+"Писать сообщения":"Send messages",
+"Отправлять фото":"Send photos",
+"Отправлять файлы":"Send files",
+"Отправлять голосовые":"Send voice messages",
+"Эмодзи":"Emoji",
+"Реакции":"Reactions",
+"Говорить в звонке":"Talk in calls",
+"🔒 Доступ в частный канал":"🔒 Private channel access",
+"Уведомление не отправлено":"Notification was not sent",
+"Этот браузер не поддерживает уведомления":"This browser does not support notifications",
+"Вы запретили уведомления. Разрешите их в настройках":"You blocked notifications. Allow them in the settings",
+"Разрешите уведомления в настройках приложения":"Allow notifications in the app settings",
+"Сообщения":"Messages",
+"Звонки и комнаты":"Calls and rooms",
+"Режим сна":"Sleep mode",
+"Сообщения и упоминания":"Messages and mentions",
+"Звонки":"Calls",
+"Комнаты":"Rooms",
+"🔕 Выключить на этом устройстве":"🔕 Turn off on this device",
+"🔔 Включить на этом устройстве":"🔔 Turn on on this device",
+"Уведомления ещё не настроены: нужен VAPID-ключ":"Notifications are not set up yet: a VAPID key is needed",
+"🔔 Уведомления":"🔔 Notifications",
+"Очистить историю":"Clear history",
+"Удалить канал":"Delete channel",
+"Удалить голосовой «{0}»":"Delete voice channel “{0}”",
+"⚙️ Настройки":"⚙️ Settings",
+"Изменить группу":"Edit group",
+"Удалить группу":"Delete group",
+"Выйти из группы":"Leave group",
+"Выйти из группы?":"Leave the group?",
+"Удалить из списка":"Remove from list",
+"Разблокировать":"Unblock",
+"Заблокировать":"Block",
+"Удалить группу вместе со всеми сообщениями?":"Delete the group with all its messages?",
+"Новая группа":"New group",
+"Сохранить":"Save",
+"Создать":"Create",
+"Введите название группы":"Enter a group name",
+"Не удалось сохранить: {0}":"Could not save: {0}",
+"&имя: только английские буквы, цифры и _":"&name: only English letters, digits and _",
+"Это &имя уже занято":"This &name is already taken",
+"Не удалось создать: {0}":"Could not create: {0}",
+"Снять админа":"Remove admin",
+"Сделать админом":"Make admin",
+"Удалить":"Delete",
+"В чёрный список":"Blacklist",
+"Чёрный список":"Blacklist",
+"Убрать":"Remove",
+"Чёрный список звонков":"Call blacklist",
+"Убрать (5 мин)":"Remove (5 min)",
+"Убрать (навсегда)":"Remove (forever)",
+"Удалить и занести в чёрный список?":"Remove and add to the blacklist?",
+"Удалить из группы?":"Remove from the group?",
+"Заблокированные":"Blocked",
+"Никого не найдено":"Nobody found",
+"# чат":"# chat",
+"📢 объявления":"📢 announcements",
+"🖼️ мемы":"🖼️ memes",
+"🚀 релизы":"🚀 releases",
+"+ канал":"+ channel",
+"# Текстовый канал":"# Text channel",
+"🔊 Голосовой: звонок":"🔊 Voice: call",
+"🏠 Голосовой: большая комната":"🏠 Voice: large room",
+"Название канала:":"Channel name:",
+"Сделать канал частным? Его увидят только те, кого вы добавите.":"Make the channel private? Only the people you add will see it.",
+"Частный":"Private",
+"Открытый":"Public",
+"Удалить канал вместе с сообщениями?":"Delete the channel and its messages?",
+"Не удалось открыть фото, попробуйте JPG или PNG":"Could not open the photo, try JPG or PNG",
+"Имя должно быть от 1 до 30 символов":"The name must be 1 to 30 characters",
+"Написать сообщение":"Send a message",
+"Вы в чёрном списке":"You are blacklisted",
+"Вы участник":"You are a member",
+"Вступить в группу":"Join the group",
+"Пока нет сообщений":"No messages yet",
+"Вы: ":"You: ",
+"О себе":"About me",
+"Расскажите о себе":"Tell something about yourself",
+"Сохранено ✓":"Saved ✓",
+"🔒 Приватность":"🔒 Privacy",
+"Отображать меня в глобальном списке чатов":"Show me in the global chat list",
+"📶 Настройки сети":"📶 Network settings",
+"Показывать, что я в сети":"Show that I'm online",
+"Без галочки все видят «не в сети»":"When unchecked, everyone sees “offline”",
+"Не беспокоить":"Do not disturb",
+"Уведомления и окна вызовов не приходят":"No notifications or call windows",
+"Уведомления приходят без звука, окна вызовов не всплывают":"Notifications arrive silently, call windows don't pop up",
+"Изменить #":"Change #",
+"Сменить #":"Change #",
+"⚠️ Менять # можно только раз в неделю. Сейчас у вас #{0}. Старый # сможет занять любой. На других устройствах нужно будет войти заново.":"⚠️ You can change your # only once a week. Your # is now #{0}. Anyone can take the old #. You will need to sign in again on other devices.",
+"Изменить пароль":"Change password",
+"Сменить пароль":"Change password",
+"Удалить аккаунт":"Delete account",
+"⚠️ Это действие нельзя отменить. Ваш # (#{0}) станет свободным, и его сможет занять любой. Ваши сообщения останутся с подписью «Удалённый аккаунт».":"⚠️ This cannot be undone. Your # (#{0}) will become free and anyone can claim it. Your messages will stay, signed “Deleted account”.",
+"В # можно использовать только английские буквы, цифры и _":"A # can only contain English letters, digits and _",
+"Это ваш нынешний #":"This is your current #",
+"Введите текущий пароль":"Enter your current password",
+"Новый пароль должен содержать минимум 6 символов":"The new password must be at least 6 characters",
+"Удалить аккаунт навсегда? Отменить это будет нельзя.":"Delete the account forever? This cannot be undone.",
+"Пароль изменён":"Password changed",
+"Подождите, не закрывайте приложение...":"Please wait, don't close the app...",
+"Неверный текущий пароль":"Wrong current password",
+"Нет связи с сервером":"No connection to the server",
+"Не удалось закончить, перезайдите в аккаунт":"Could not finish, sign in to the account again",
+"О себе пока ничего нет":"Nothing about me yet",
+"Изменить имя и фото":"Change name and photo",
+"не беспокоить":"do not disturb",
+"спит 🌙":"sleeping 🌙",
+"в сети":"online",
+"не в сети":"offline",
+"Файл слишком большой: максимум 25 МБ":"The file is too large: 25 MB maximum",
+"Файл пустой":"The file is empty",
+"Дождитесь окончания прошлой загрузки":"Wait for the previous upload to finish",
+"Загрузка файла: {0}%":"Uploading file: {0}%",
+"Скачивание: {0}%":"Downloading: {0}%",
+"Часть файла не найдена":"Part of the file was not found",
+"✅ Вы уже прошли проверку":"✅ You have already passed the check",
+"Подождите...":"Please wait...",
+"Нужно 6 цифр":"6 digits are needed",
+"✅ Проверка пройдена":"✅ Check passed",
+"&{0} · участников: {1}":"&{0} · members: {1}",
+"Открыть":"Open",
+"Вступить":"Join",
+"Ответить":"Reply",
+"Копировать":"Copy",
+"Не удалось скопировать":"Could not copy",
+"Изменить":"Edit",
+"⬇️ {0} ({1} МБ)":"⬇️ {0} ({1} MB)",
+"Картинка":"Picture",
+"Файл":"File",
+"Файл слишком большой: максимум 500 КБ":"The file is too large: 500 KB maximum",
+"📷 Фото":"📷 Photo",
+"Не удалось открыть картинку, попробуйте JPG или PNG":"Could not open the picture, try JPG or PNG",
+"Не удалось прочитать файл":"Could not read the file",
+"Идёт запись... (до 60 секунд)":"Recording... (up to 60 seconds)",
+"Нет доступа к микрофону":"No access to the microphone",
+"🎤 Голосовое":"🎤 Voice message",
+"Изменить сообщение:":"Edit message:",
+"Сообщение должно быть не длиннее 1000 символов":"A message must be at most 1000 characters",
+"Удалить сообщение?":"Delete the message?",
+"Удалить всю историю этого чата у всех участников?":"Delete the whole history of this chat for all members?",
+"изменено ":"edited ",
+"Эмодзи здесь запрещены":"Emoji are not allowed here",
+"Это здесь запрещено":"This is not allowed here",
+"Сообщение не отправлено: {0}":"Message not sent: {0}",
+"Сначала разблокируйте этого человека":"Unblock this person first",
+"Этот человек вас заблокировал":"This person has blocked you",
+"← ВЫХОД":"← EXIT",
+"РЕСЕПШЕН":"RECEPTION",
+"Особняк":"Mansion",
+"Да":"Yes",
+"Отмена":"Cancel",
+"Понятно":"OK",
+"Переехать в квартиру {0}? Текущая квартира №{1} станет ничейной.":"Move to apartment {0}? Your current apartment №{1} will be left vacant.",
+"Переехать":"Move",
+"Квартиру уже заняли":"The apartment is already taken",
+"Нажмите на место на карте":"Tap a spot on the map",
+"📍 Поставить метку":"📍 Place a marker",
+"✕ Убрать метку":"✕ Remove marker",
+"Вас отключили: вы были не в сети 3 минуты":"You were disconnected: you were offline for 3 minutes",
+"В глобальной комнате, мегаполис":"In the global room, megapolis",
+"В глобальной комнате, отель":"In the global room, hotel",
+"Встать":"Stand up",
+"🔥 Потушить камин":"🔥 Put out the fire",
+"🔥 Зажечь камин":"🔥 Light the fire",
+"💡 Выключить свет":"💡 Turn the light off",
+"💡 Включить свет":"💡 Turn the light on",
+"🪑 Сесть":"🪑 Sit down",
+"🛏️ Лечь":"🛏️ Lie down",
+"Владельца нет на сервере":"The owner is not on the server",
+"{0} просится к вам":"{0} wants to come in",
+"Ждём ответа: {0}":"Waiting for an answer: {0}",
+"Здесь живёт {0}":"{0} lives here",
+"Попроситься":"Ask to come in",
+"Ваша квартира №{0}":"Your apartment №{0}",
+"Голосовая связь не работает: {0}":"Voice chat is not working: {0}",
+"Голос подключён":"Voice connected",
+"Ждём ответ собеседника...":"Waiting for the other person...",
+"Соединяем голос...":"Connecting voice...",
+"Сеть не пропускает голос: нужен TURN-сервер":"The network blocks voice: a TURN server is needed",
+"Свободен":"Vacant",
+"🎤 Микрофон включён":"🎤 Microphone on",
+"🔇 Микрофон выключен":"🔇 Microphone off",
+"Смахните назад ещё раз, чтобы выйти":"Swipe back once more to exit",
+"Вы точно хотите закрыть чат?":"Do you really want to close the chat?",
+"Закрыть":"Close",
+"Amogus Чат с паролями":"Amogus Chat with passwords",
+"Добро пожаловать в чат":"Welcome to the chat",
+"Мои аккаунты":"My accounts",
+"Войти":"Sign in",
+"Зарегистрироваться":"Sign up",
+"Вход в систему":"Sign in",
+"Нет аккаунта?":"No account?",
+"Зарегистрируйтесь":"Sign up",
+"Регистрация":"Sign up",
+"Уже есть аккаунт?":"Already have an account?",
+"Войдите":"Sign in",
+"Amogus Чат":"Amogus Chat",
+"На сайт":"To the site",
+"Пожертвовать":"Donate",
+"Проверить":"Verify",
+"Сменить аккаунт":"Switch account",
+"Выйти":"Log out",
+"Создать группу":"Create group",
+"Чаты":"Chats",
+"Настройки":"Settings",
+"Профиль":"Profile",
+"Отправить":"Send",
+"Выйти из дома":"Leave the house",
+"👥 Пригласить":"👥 Invite",
+"Голосовой чат:":"Voice chat:",
+"Фоновая музыка:":"Background music:",
+"Отключить эмодзи в комнате":"Turn off emoji in the room",
+"Музыка: Wikimedia Commons; US Air Force Band; Kevin MacLeod (CC BY, incompetech.com)":"Music: Wikimedia Commons; US Air Force Band; Kevin MacLeod (CC BY, incompetech.com)",
+"📞 Звонок":"📞 Call",
+"Свернуть":"Minimize",
+"Завершить":"End",
+"📞 Идёт звонок, открыть":"📞 Call in progress, open",
+"Права участников":"Member permissions",
+"Пожертвовать разрабу на Клод про в USDT TON. Спасибо!":"Donate to the developer for Claude Pro in USDT TON. Thank you!",
+"Уведомления":"Notifications",
+"Что присылать из этого чата:":"What to send from this chat:",
+"Проверка на человека":"Human verification",
+"Введите свою почту. На неё придёт код.":"Enter your email. A code will be sent to it.",
+"Получить код":"Get code",
+"Введите шестизначный код из письма (проверьте и «Спам»)":"Enter the six-digit code from the email (check Spam too)",
+"Подтвердить":"Confirm",
+"Аккаунты":"Accounts",
+"Привязать новый аккаунт":"Link a new account",
+"Выбрать фото":"Choose photo",
+"Удалить фото":"Delete photo",
+"Публичная (находится в поиске)":"Public (shows up in search)",
+"Участники могут отправлять картинки, файлы и голосовые":"Members can send pictures, files and voice messages",
+"Сделать группу каналом":"Turn the group into a channel",
+"Добавить участников":"Add members",
+"Имя пользователя":"Username",
+"Пароль":"Password",
+"Подтвердите пароль":"Confirm password",
+"Открыть профиль":"Open profile",
+"Поиск людей по имени...":"Search people by name...",
+"Отменить ответ":"Cancel reply",
+"Прикрепить":"Attach",
+"Удерживайте для записи":"Hold to record",
+"Микрофон":"Microphone",
+"Назад":"Back",
+"Назад к комнате":"Back to the room",
+"Нажмите, чтобы скопировать":"Tap to copy",
+"Название группы":"Group name",
+"Описание группы":"Group description",
+"&имя_группы":"&group_name",
+"Поиск по имени...":"Search by name...",
+"Новый #":"New #",
+"Текущий пароль":"Current password",
+"Новый пароль":"New password",
+"Повторите новый пароль":"Repeat the new password",
+"Отображаемое имя":"Display name",
+"Введите пароль ещё раз":"Enter your password again",
+"Прошлая операция ещё не закончена, войдите заново":"The previous operation is not finished, sign in again",
+"Нет профиля":"No profile",
+"Аккаунт администратора нельзя переименовать или удалить":"The admin account cannot be renamed or deleted",
+"Только английские буквы, цифры и _, до 30 символов":"Only English letters, digits and _, up to 30 characters",
+"Это имя занято":"This name is taken",
+"# можно менять раз в неделю. Следующая смена: {0} (МСК)":"You can change your # once a week. Next change: {0} (Moscow time)",
+"Это имя уже занято":"This name is already taken",
+"Неверный запрос":"Bad request",
+"Нет доступа":"No access",
+"Нужен вход":"Sign-in required",
+"Секрет SERVICE_ACCOUNT не подходит: нужен весь JSON-файл ключа":"The SERVICE_ACCOUNT secret is wrong: the whole JSON key file is needed",
+"Неверный адрес почты":"Invalid email address",
+"Подождите минуту перед новым письмом":"Wait a minute before requesting a new email",
+"Лимит писем на сегодня, попробуйте завтра":"Daily email limit reached, try tomorrow",
+"Эта почта уже привязана к другому аккаунту":"This email is already linked to another account",
+"Попробуйте ещё раз":"Try again",
+"Код отправлен":"Code sent",
+"Письмо не отправлено (Brevo {0}): {1}":"Email not sent (Brevo {0}): {1}",
+"Код устарел, запросите новый":"The code has expired, request a new one",
+"Слишком много попыток, запросите новый код":"Too many attempts, request a new code",
+"Неверный код":"Wrong code",
+"Проверка пройдена":"Check passed",
+"Ошибка сервера":"Server error",
+"без пояснения":"no explanation"};
+    let lang = 'ru';
+    try { if (localStorage.getItem('lang') === 'en') lang = 'en'; } catch (error) { console.warn(error); }
+    const fill = (text, args) => text.replace(/\{(\d)\}/g, (all, i) => args[i] ?? all);
+    window.LANG = lang;
+    window.t = (key, ...args) => fill(lang === 'en' && EN[key] !== undefined ? EN[key] : key, args);
+    // подписи вложений хранятся в базе по-русски, переводим только при показе
+    t.stored = (text) => text === '📷 Фото' || text === '🎤 Голосовое' ? t(text) : text;
+    // ответы сервера приходят по-русски
+    t.server = (text) => {
+        if (lang !== 'en') return text;
+        if (EN[text] !== undefined) return EN[text];
+        for (const key of Object.keys(EN).filter(k => k.includes('{0}'))) {
+            const found = text.match(new RegExp('^' + key.split(/\{\d\}/).map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('([\\s\\S]*?)') + '$'));
+            if (found && key.replace(/\{\d\}/g, '').trim().length > 8) return fill(EN[key], found.slice(1));
+        }
+        return text;
+    };
+    if (lang !== 'en') return;
+    document.documentElement.lang = 'en';
+    document.title = t(document.title);
+    // неподвижные надписи страницы: сообщений и имён в этот момент ещё нет
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+        const node = walker.currentNode, text = node.nodeValue.trim();
+        if (!['SCRIPT', 'STYLE'].includes(node.parentNode.nodeName) && EN[text] !== undefined) node.nodeValue = node.nodeValue.replace(text, () => EN[text]);
+    }
+    document.querySelectorAll('[placeholder], [title], [aria-label]').forEach(el => ['placeholder', 'title', 'aria-label'].forEach(name => {
+        const value = el.getAttribute(name);
+        if (value && EN[value] !== undefined) el.setAttribute(name, EN[value]);
+    }));
+})();
+    </script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
         import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, signOut, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
@@ -653,7 +1053,7 @@
         // Firebase требует email, поэтому строим технический адрес из имени
         async function usernameToEmail(username) {
             if (!crypto.subtle) {
-                throw new Error('Откройте сайт по ссылке, которая начинается с https://');
+                throw new Error(t('Откройте сайт по ссылке, которая начинается с https://'));
             }
             const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(username));
             const hex = [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -669,13 +1069,13 @@
 
         function errorText(error) {
             const texts = {
-                'auth/email-already-in-use': 'Имя пользователя уже занято',
-                'auth/invalid-credential': 'Неверное имя пользователя или пароль',
-                'auth/too-many-requests': 'Слишком много попыток, попробуйте позже',
-                'auth/network-request-failed': 'Нет соединения с интернетом',
-                'auth/operation-not-allowed': 'В Firebase не включён вход по email и паролю'
+                'auth/email-already-in-use': t('Имя пользователя уже занято'),
+                'auth/invalid-credential': t('Неверное имя пользователя или пароль'),
+                'auth/too-many-requests': t('Слишком много попыток, попробуйте позже'),
+                'auth/network-request-failed': t('Нет соединения с интернетом'),
+                'auth/operation-not-allowed': t('В Firebase не включён вход по email и паролю')
             };
-            return texts[error.code] || `Ошибка: ${error.code || error.message}`;
+            return texts[error.code] || t('Ошибка: {0}', error.code || error.message);
         }
 
         // Форматирование времени сообщения
@@ -834,17 +1234,17 @@
                 $('gs-close').addEventListener('click', () => $('gs-overlay').style.display = 'none');
                 $('gs-channel').addEventListener('change', () => this.renderGroupSettings());
                 $('donate-btn').addEventListener('click', () => {
-                    $('donate-note').textContent = 'Нажмите на адрес, чтобы скопировать';
+                    $('donate-note').textContent = t('Нажмите на адрес, чтобы скопировать');
                     $('donate-overlay').style.display = 'flex';
                 });
                 $('donate-back').addEventListener('click', () => $('donate-overlay').style.display = 'none');
                 $('donate-address').addEventListener('click', async () => {
                     try {
                         await navigator.clipboard.writeText($('donate-address').textContent);
-                        $('donate-note').textContent = 'Скопировано ✓';
+                        $('donate-note').textContent = t('Скопировано ✓');
                     } catch (error) {
                         getSelection().selectAllChildren($('donate-address'));
-                        $('donate-note').textContent = 'Скопируйте выделенный адрес вручную';
+                        $('donate-note').textContent = t('Скопируйте выделенный адрес вручную');
                     }
                 });
                 $('notify-enable').addEventListener('click', async () => {
@@ -885,7 +1285,7 @@
                         this.groupPhoto = await this.squarePhoto(file);
                         this.showGroupPreview();
                     } catch (error) {
-                        $('group-error').textContent = 'Не удалось открыть фото';
+                        $('group-error').textContent = t('Не удалось открыть фото');
                     }
                 });
                 $('invite-search').addEventListener('input', () => this.renderInvite());
@@ -966,7 +1366,7 @@
                 box.innerHTML = '';
                 Object.entries(getAccounts()).forEach(([slot, username]) => {
                     const current = slot === SLOT && !!this.state.currentUser;
-                    const button = this.makeElement('button', 'btn', `#${username}${current ? ' (сейчас)' : ''}`);
+                    const button = this.makeElement('button', 'btn', `#${username}${current ? t(' (сейчас)') : ''}`);
                     button.addEventListener('click', () => {
                         if (current) $('accounts-overlay').style.display = 'none';
                         else useAccount(slot);
@@ -1006,7 +1406,7 @@
                 this.loginError.textContent = '';
                 
                 if (!username || !password) {
-                    this.loginError.textContent = 'Заполните все поля';
+                    this.loginError.textContent = t('Заполните все поля');
                     return;
                 }
                 
@@ -1028,27 +1428,27 @@
                 this.registerError.textContent = '';
                 
                 if (!username || !password || !confirm) {
-                    this.registerError.textContent = 'Заполните все поля';
+                    this.registerError.textContent = t('Заполните все поля');
                     return;
                 }
                 
                 if (username.length > 30) {
-                    this.registerError.textContent = 'Имя должно быть не длиннее 30 символов';
+                    this.registerError.textContent = t('Имя должно быть не длиннее 30 символов');
                     return;
                 }
                 
                 if (!/^[A-Za-z0-9_]+$/.test(username)) {
-                    this.registerError.textContent = 'В имени пользователя можно использовать только английские буквы, цифры и _';
+                    this.registerError.textContent = t('В имени пользователя можно использовать только английские буквы, цифры и _');
                     return;
                 }
                 
                 if (password !== confirm) {
-                    this.registerError.textContent = 'Пароли не совпадают';
+                    this.registerError.textContent = t('Пароли не совпадают');
                     return;
                 }
                 
                 if (password.length < 6) {
-                    this.registerError.textContent = 'Пароль должен содержать минимум 6 символов';
+                    this.registerError.textContent = t('Пароль должен содержать минимум 6 символов');
                     return;
                 }
                 
@@ -1091,6 +1491,10 @@
                 this.openChat(null);
                 this.chatBody.classList.remove('open');
                 
+                // язык уведомлений на сервере такой же, как в приложении
+                if (localStorage.getItem('pushToken')) {
+                    setDoc(doc(db, 'pushTokens', me.uid), { lang: LANG }, { merge: true }).catch((error) => console.warn(error));
+                }
                 this.resumeAccountJob(me).catch((error) => console.warn(error));
                 this.saveProfile(me).then(() => {
                     if (this.state.currentUser !== me) return;
@@ -1151,7 +1555,7 @@
                         const inCall = this.groups.find(g => g.id === (this.session?.group || this.session?.id));
                         if (inCall && this.isCallBanned(inCall, me.uid)) {
                             this.leaveSession();
-                            notify('Вас выкинули из звонка');
+                            notify(t('Вас выкинули из звонка'));
                         }
                         this.renderCall();
                         // Вас удалили: выходим и из голосового канала
@@ -1221,12 +1625,12 @@
                         const others = Object.entries(s.sids).filter(([uid]) => uid !== me.uid);
                         this.voiceCall.others = new Map(others.map(([uid, sid]) => [uid, { sid }]));
                         const names = others.map(([uid]) => this.nameOf(this.users.get(uid) || {}));
-                        $('call-status').textContent = names.length ? '' : 'Вызов...';
+                        $('call-status').textContent = names.length ? '' : t('Вызов...');
                         this.renderCall();
                         // Собеседник отклонил личный звонок
                         if (s.col === 'chats' && s.declined.length) {
                             this.leaveSession();
-                            notify('Звонок отклонён');
+                            notify(t('Звонок отклонён'));
                         }
                     }
                 }
@@ -1239,8 +1643,8 @@
                 if (!incoming) return;
                 const name = this.nameOf(this.users.get(incoming.from) || {});
                 box.appendChild(this.makeElement('div', '', this.inviteText(name, incoming)));
-                [['Принять', 'btn btn-success', () => this.joinSession(incoming)],
-                    ['Отклонить', 'btn btn-danger', () => updateDoc(doc(db, 'sessions', incoming.id),
+                [[t('Принять'), 'btn btn-success', () => this.joinSession(incoming)],
+                    [t('Отклонить'), 'btn btn-danger', () => updateDoc(doc(db, 'sessions', incoming.id),
                         { declined: arrayUnion(me.uid) }).catch(e => this.showError(e))]]
                     .forEach(([label, className, action]) => {
                         const button = this.makeElement('button', className, label);
@@ -1254,22 +1658,22 @@
                 const me = this.state.currentUser.uid;
                 const group = chat.col === 'groups' ? this.groups.find(g => g.id === chat.id) : null;
                 if (!group && (this.isBlocked(me, chat.otherId) || this.isBlocked(chat.otherId, me))) {
-                    return notify('Звонки недоступны из-за блокировки');
+                    return notify(t('Звонки недоступны из-за блокировки'));
                 }
                 const existing = this.sessions.find(s => s.id === chat.id && this.isLive(s));
                 const items = [];
                 if (existing) {
-                    items.push([existing.kind === 'call' ? 'Присоединиться к звонку' : 'Войти в комнату',
+                    items.push([existing.kind === 'call' ? t('Присоединиться к звонку') : t('Войти в комнату'),
                         () => this.joinSession(existing)]);
                     if (group && this.isManager(group)) {
-                        items.push([existing.kind === 'call' ? 'Завершить звонок' : 'Закрыть комнату',
+                        items.push([existing.kind === 'call' ? t('Завершить звонок') : t('Закрыть комнату'),
                             () => deleteDoc(doc(db, 'sessions', chat.id)).catch(e => this.showError(e))]);
                     }
                 } else if (!group || this.isManager(group)) {
-                    items.push([group ? 'Групповой звонок' : 'Обычный звонок', () => this.startSession('call', chat)],
-                        [group ? 'Создать комнату' : 'Позвать в комнату', () => this.startSession('room', chat)]);
+                    items.push([group ? t('Групповой звонок') : t('Обычный звонок'), () => this.startSession('call', chat)],
+                        [group ? t('Создать комнату') : t('Позвать в комнату'), () => this.startSession('room', chat)]);
                 } else {
-                    return notify('Начать звонок может только владелец или админ группы');
+                    return notify(t('Начать звонок может только владелец или админ группы'));
                 }
                 const place = button.getBoundingClientRect();
                 this.showMenu(items, place.right - 220, place.bottom + 5);
@@ -1278,12 +1682,12 @@
             // Подпись о комнате для профиля. Частные комнаты не показываются
             placeText() {
                 const session = this.session;
-                if (!session) return 'В глобальной комнате';
+                if (!session) return t('В глобальной комнате');
                 if (session.col !== 'groups') return '';
                 const group = this.groups.find(g => g.id === (session.group || session.id));
                 if (!group?.isPublic) return '';
                 const channel = group.channels?.find(c => c.id === session.channel);
-                return channel ? `В комнате ${channel.name} канала ${group.name}` : `В комнате группы ${group.name}`;
+                return channel ? t('В комнате {0} канала {1}', channel.name, group.name) : t('В комнате группы {0}', group.name);
             }
             
             async openPerson(username) {
@@ -1301,7 +1705,7 @@
                 const place = this.makeElement('div', 'profile-username');
                 body.appendChild(place);
                 if (uid !== this.state.currentUser.uid) {
-                    this.cardButton('✉️ Написать', () => {
+                    this.cardButton(t('✉️ Написать'), () => {
                         $('person-overlay').style.display = 'none';
                         this.openChat(uid);
                     });
@@ -1323,19 +1727,19 @@
                     ids = session.col === 'chats' ? session.members
                         : this.groups.find(g => g.id === (session.group || session.id))?.members || [];
                 }
-                $('person-title').textContent = 'Пригласить';
+                $('person-title').textContent = t('Пригласить');
                 const body = $('person-body');
                 body.innerHTML = '';
                 ids = ids.filter(id => id !== me && !this.isBlocked(me, id));
                 ids.forEach(id => {
                     const inside = !!this.house.others?.has(id);
-                    this.addPerson(body, id, inside ? 'В комнате' : 'Позвать', async (e) => {
+                    this.addPerson(body, id, inside ? t('В комнате') : t('Позвать'), async (e) => {
                         const button = e.target;
                         try {
                             await setDoc(doc(db, 'invites', id),
                                 { from: me, session: session ? session.id : '', map: this.house.persistent ? 'mega' : this.house.mapKey || '', at: serverTimestamp() });
                             this.sendPush({ invite: id });
-                            button.textContent = 'Отправлено';
+                            button.textContent = t('Отправлено');
                             button.disabled = true;
                         } catch (error) {
                             this.showError(error);
@@ -1343,7 +1747,7 @@
                     });
                     body.lastChild.lastChild.disabled = inside;
                 });
-                if (!ids.length) body.appendChild(this.makeElement('div', 'list-note', 'Пока некого пригласить'));
+                if (!ids.length) body.appendChild(this.makeElement('div', 'list-note', t('Пока некого пригласить')));
                 $('person-overlay').style.display = 'flex';
             }
             
@@ -1373,8 +1777,8 @@
                     banner.innerHTML = '';
                     banner.appendChild(this.makeElement('div', '',
                         this.inviteText(this.nameOf(this.users.get(data.from) || {}), session)));
-                    [['Принять', 'btn btn-success', () => { close(); this.acceptInvite(data); }],
-                        ['Отклонить', 'btn btn-danger', close]].forEach(([label, className, action]) => {
+                    [[t('Принять'), 'btn btn-success', () => { close(); this.acceptInvite(data); }],
+                        [t('Отклонить'), 'btn btn-danger', close]].forEach(([label, className, action]) => {
                         const button = this.makeElement('button', className, label);
                         button.addEventListener('click', action);
                         banner.appendChild(button);
@@ -1395,7 +1799,7 @@
                     }
                     const ref = doc(db, 'sessions', data.session);
                     const session = (await getDoc(ref)).data();
-                    if (!session) return notify('Комната уже закрыта');
+                    if (!session) return notify(t('Комната уже закрыта'));
                     if (!session.members.includes(me)) await updateDoc(ref, { members: arrayUnion(me) });
                     await this.joinSession({ ...session, id: data.session });
                 } catch (error) {
@@ -1407,17 +1811,17 @@
             inviteText(name, session) {
                 const call = session.kind === 'call';
                 if (session.col === 'global') {
-                    return `🏠 ${name} пригласил на карту «${{ hotel: 'Отель', mega: 'Мегаполис' }[session.map] || 'Город'}» в глобальной комнате`;
+                    return t('🏠 {0} пригласил на карту «{1}» в глобальной комнате', name, { hotel: t('Отель'), mega: t('Мегаполис') }[session.map] || t('Город'));
                 }
                 const group = session.col === 'groups' &&
                     this.groups.find(g => g.id === (session.group || session.id));
                 if (!group) {
-                    if (call) return `📞 ${name} звонит`;
-                    return `🏠 ${name} зовёт в комнату`;
+                    if (call) return t('📞 {0} звонит', name);
+                    return t('🏠 {0} зовёт в комнату', name);
                 }
                 const channel = group.channels?.find(c => c.id === session.channel);
-                const where = channel ? `${channel.name} канала ${group.name}` : `группы ${group.name}`;
-                return `${call ? '📞' : '🏠'} ${name} зовёт в ${call ? 'звонок' : 'комнату'} ${where}`;
+                const where = channel ? t('{0} канала {1}', channel.name, group.name) : t('группы {0}', group.name);
+                return t('{0} {1} зовёт в {2} {3}', call ? '📞' : '🏠', name, call ? t('звонок') : t('комнату'), where);
             }
             
             showCall() {
@@ -1433,7 +1837,7 @@
                     if (this.voiceCall) this.showCall();
                     return false;
                 }
-                if (!await ask('Текущий звонок оборвётся. Продолжить?')) return false;
+                if (!await ask(t('Текущий звонок оборвётся. Продолжить?'))) return false;
                 await this.leaveSession();
                 return true;
             }
@@ -1463,8 +1867,8 @@
                     const row = this.makeElement('div', 'member');
                     const info = this.makeElement('div', 'member-info');
                     info.appendChild(this.makeName('chat-item-name', profile));
-                    const role = group ? ['владелец', 'админ', 'участник'][rank(uid)] : 'участник';
-                    info.appendChild(this.makeElement('div', 'chat-item-last', muted.includes(uid) ? `${role} · заглушён для всех` : role));
+                    const role = group ? [t('владелец'), t('админ'), t('участник')][rank(uid)] : t('участник');
+                    info.appendChild(this.makeElement('div', 'chat-item-last', muted.includes(uid) ? t('{0} · заглушён для всех', role) : role));
                     row.appendChild(this.makeAvatar(profile));
                     row.appendChild(info);
                     const add = (label, className, action) => {
@@ -1473,17 +1877,17 @@
                         row.appendChild(button);
                     };
                     if (uid !== me) {
-                        add(this.mutedByMe.has(uid) ? 'Включить у себя' : 'Замутить у себя', '', () => {
+                        add(this.mutedByMe.has(uid) ? t('Включить у себя') : t('Замутить у себя'), '', () => {
                             if (!this.mutedByMe.delete(uid)) this.mutedByMe.add(uid);
                             this.renderCall();
                         });
                         // владельца не трогают, админа — только владелец
                         if (group && this.isManager(group) && rank(uid) > 0 && (group.owner === me || rank(uid) === 2)) {
-                            add(muted.includes(uid) ? 'Размутить у всех' : 'Замутить у всех', '', () =>
+                            add(muted.includes(uid) ? t('Размутить у всех') : t('Замутить у всех'), '', () =>
                                 updateDoc(doc(db, 'sessions', s.id), { muted: (muted.includes(uid) ? arrayRemove : arrayUnion)(uid) })
                                     .catch(fail));
-                            add('Выкинуть на 5 мин', 'btn-danger', () => this.kickFromCall(group, s, uid, Date.now() + 300000));
-                            add('Выкинуть навсегда', 'btn-danger', () => this.kickFromCall(group, s, uid, 0));
+                            add(t('Выкинуть на 5 мин'), 'btn-danger', () => this.kickFromCall(group, s, uid, Date.now() + 300000));
+                            add(t('Выкинуть навсегда'), 'btn-danger', () => this.kickFromCall(group, s, uid, 0));
                         }
                     }
                     list.appendChild(row);
@@ -1491,7 +1895,7 @@
             }
             
             async kickFromCall(group, session, uid, until) {
-                if (!await ask(until ? 'Выкинуть из звонка на 5 минут?' : 'Запретить звонки этому участнику навсегда?')) return;
+                if (!await ask(until ? t('Выкинуть из звонка на 5 минут?') : t('Запретить звонки этому участнику навсегда?'))) return;
                 try {
                     await updateDoc(doc(db, 'groups', group.id), { [`callBans.${uid}`]: until });
                     await updateDoc(doc(db, 'sessions', session.id), { [`sids.${uid}`]: deleteField() });
@@ -1520,7 +1924,7 @@
             async joinSession(session) {
                 const me = this.state.currentUser.uid;
                 const group = session.col === 'groups' && this.groups.find(g => g.id === (session.group || session.id));
-                if (this.isCallBanned(group, me)) return notify('Вам запрещён вход в звонки этой группы');
+                if (this.isCallBanned(group, me)) return notify(t('Вам запрещён вход в звонки этой группы'));
                 if (!await this.canSwitch(session.id)) return;
                 this.mutedByMe = new Set();
                 this.house.leave();
@@ -1574,7 +1978,7 @@
             }
             
             showError(error) {
-                notify(`Ошибка Firebase: ${error.code || error.message}`);
+                notify(t('Ошибка Firebase: {0}', error.code || error.message));
             }
             
             readMessages(snapshot) {
@@ -1597,12 +2001,12 @@
             
             // Профиль по неизменному имени пользователя
             profileOf(username) {
-                if (username === 'удалён') return { displayName: 'Удалённый аккаунт' };
+                if (username === 'удалён') return { displayName: t('Удалённый аккаунт') };
                 return [...this.users.values()].find(u => u.username === username) || { username };
             }
             
             nameOf(profile) {
-                return profile.displayName || profile.username || 'Неизвестный';
+                return profile.displayName || profile.username || t('Неизвестный');
             }
             
             makeElement(tag, className, text = '') {
@@ -1664,7 +2068,7 @@
                 if (profile.username) {
                     el.appendChild(this.makeElement('span', ...this.statusOf(profile)));
                 }
-                if (profile.username === ADMIN) el.appendChild(this.makeElement('span', 'admin-tag', 'админ'));
+                if (profile.username === ADMIN) el.appendChild(this.makeElement('span', 'admin-tag', t('админ')));
                 return el;
             }
             
@@ -1689,7 +2093,7 @@
                 const profile = this.myProfile();
                 this.currentUserEl.textContent = this.nameOf(profile);
                 if (profile.username === ADMIN) {
-                    this.currentUserEl.appendChild(this.makeElement('span', 'admin-tag', 'админ'));
+                    this.currentUserEl.appendChild(this.makeElement('span', 'admin-tag', t('админ')));
                 }
                 this.userAvatar.innerHTML = '';
                 if (profile.photo) {
@@ -1708,19 +2112,19 @@
                 const me = this.state.currentUser;
                 const group = chat?.col === 'groups' ? this.groups.find(g => g.id === chat.id) : null;
                 this.conversationName.innerHTML = '';
-                this.conversationName.appendChild(!chat ? this.makeElement('div', '', 'Глобальный чат')
+                this.conversationName.appendChild(!chat ? this.makeElement('div', '', t('Глобальный чат'))
                     : chat.col === 'groups' ? this.makeName('', this.groupProfile(group))
                     : this.makeName('', this.users.get(chat.otherId) || {}));
                 if (!chat) {
                     const all = this.conversationName.children[0];
                     all.classList.add('group-title');
-                    all.title = 'Все пользователи';
+                    all.title = t('Все пользователи');
                     all.addEventListener('click', () => this.openEveryone());
                 }
                 if (chat?.col === 'groups') {
                     const title = this.conversationName.children[0];
                     title.classList.add('group-title');
-                    title.title = 'Участники';
+                    title.title = t('Участники');
                     title.addEventListener('click', () => {
                         $('members-overlay').style.display = 'flex';
                         this.renderMembers();
@@ -1728,7 +2132,7 @@
                 }
                 if (!chat) {
                     const home = this.makeElement('button', 'btn house-btn', '🏠');
-                    home.title = 'Войти в дом';
+                    home.title = t('Войти в дом');
                     home.addEventListener('click', async () => {
                         const go = async (map) => {
                             if (!await this.canSwitch('house')) return;
@@ -1736,13 +2140,13 @@
                             this.house.enter(null, map);
                         };
                         const place = home.getBoundingClientRect();
-                        this.showMenu([['🏙️ Город', () => go('')], ['🏨 Отель', () => go('hotel')], ['🌆 Мегаполис', () => go('mega')]], place.left, place.bottom + 5);
+                        this.showMenu([[t('🏙️ Город'), () => go('')], [t('🏨 Отель'), () => go('hotel')], [t('🌆 Мегаполис'), () => go('mega')]], place.left, place.bottom + 5);
                     });
                     this.conversationName.appendChild(home);
                 }
                 if (chat && !(group && this.isChannel(group))) {
                     const phone = this.makeElement('button', 'btn house-btn', '📞');
-                    phone.title = 'Позвонить';
+                    phone.title = t('Позвонить');
                     phone.addEventListener('click', () => this.openCallMenu(phone));
                     this.conversationName.appendChild(phone);
                 }
@@ -1760,7 +2164,7 @@
             }
             
             groupProfile(g) {
-                return { displayName: g?.name || 'Группа', photo: g?.photo, tag: g?.tag };
+                return { displayName: g?.name || t('Группа'), photo: g?.photo, tag: g?.tag };
             }
             
 // ---- Права участников и частные каналы ----
@@ -1796,7 +2200,7 @@
             applyPerms() {
                 const write = this.can('write');
                 this.messageInput.disabled = this.sendBtn.disabled = !write;
-                this.messageInput.placeholder = write ? 'Введите сообщение...' : 'Писать здесь нельзя';
+                this.messageInput.placeholder = write ? t('Введите сообщение...') : t('Писать здесь нельзя');
                 document.querySelector('.conversation .emoji-bar').style.display = write && this.can('emoji') ? '' : 'none';
                 if (this.activeChat?.col !== 'groups') return;
                 this.attachBtn.style.display = this.can('photo') || this.can('file') ? '' : 'none';
@@ -1808,7 +2212,7 @@
                 const select = $('gs-channel');
                 select.innerHTML = '';
                 const channels = this.isChannel(group) ? group.channels || [] : [];
-                [{ id: 'general', name: this.isChannel(group) ? 'общий' : 'Вся группа' }, ...channels].forEach(c => {
+                [{ id: 'general', name: this.isChannel(group) ? t('общий') : t('Вся группа') }, ...channels].forEach(c => {
                     const option = this.makeElement('option', '', c.name);
                     option.value = c.id;
                     select.appendChild(option);
@@ -1827,8 +2231,8 @@
                 const type = group.channels?.find(c => c.id === id)?.type;
                 const voice = type === 'call' || type === 'room';
                 const perms = this.permsOf(group, id);
-                const labels = { write: 'Писать сообщения', photo: 'Отправлять фото', file: 'Отправлять файлы',
-                    voice: 'Отправлять голосовые', emoji: 'Эмодзи', reactions: 'Реакции', talk: 'Говорить в звонке' };
+                const labels = { write: t('Писать сообщения'), photo: t('Отправлять фото'), file: t('Отправлять файлы'),
+                    voice: t('Отправлять голосовые'), emoji: t('Эмодзи'), reactions: t('Реакции'), talk: t('Говорить в звонке') };
                 const list = $('gs-list');
                 list.innerHTML = '';
                 const check = (text, on, change) => {
@@ -1848,7 +2252,7 @@
                         (value) => save({ [`perms.${id}`]: { ...perms, [key]: value } })));
                 const members = group.private?.[id];
                 if (!members) return;
-                list.appendChild(this.makeElement('div', 'list-title', '🔒 Доступ в частный канал'));
+                list.appendChild(this.makeElement('div', 'list-title', t('🔒 Доступ в частный канал')));
                 group.members.filter(uid => uid !== group.owner && !group.admins?.includes(uid)).forEach(uid =>
                     check(this.nameOf(this.users.get(uid) || {}), members.includes(uid),
                         (value) => save({ [`private.${id}`]: (value ? arrayUnion : arrayRemove)(uid) })));
@@ -1864,16 +2268,16 @@
                 try {
                     await fetch(PUSH_URL, { method: 'POST',
                         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await auth.currentUser.getIdToken()}` },
-                        body: JSON.stringify(body) });
+                        body: JSON.stringify({ ...body, lang: LANG }) });
                 } catch (error) {
-                    console.warn('Уведомление не отправлено', error);
+                    console.warn(t('Уведомление не отправлено'), error);
                 }
             }
             
             async pushToken() {
                 if (NATIVE) return this.nativeToken();
-                if (!('serviceWorker' in navigator) || !('Notification' in window)) throw new Error('Этот браузер не поддерживает уведомления');
-                if (await Notification.requestPermission() !== 'granted') throw new Error('Вы запретили уведомления. Разрешите их в настройках');
+                if (!('serviceWorker' in navigator) || !('Notification' in window)) throw new Error(t('Этот браузер не поддерживает уведомления'));
+                if (await Notification.requestPermission() !== 'granted') throw new Error(t('Вы запретили уведомления. Разрешите их в настройках'));
                 const registration = await navigator.serviceWorker.register('firebase-messaging-sw.js');
                 await navigator.serviceWorker.ready;
                 const { getMessaging, getToken } = await import('https://www.gstatic.com/firebasejs/12.6.0/firebase-messaging.js');
@@ -1884,11 +2288,11 @@
             async nativeToken() {
                 const push = window.Capacitor.Plugins.PushNotifications;
                 if ((await push.requestPermissions()).receive !== 'granted') {
-                    throw new Error('Разрешите уведомления в настройках приложения');
+                    throw new Error(t('Разрешите уведомления в настройках приложения'));
                 }
-                await push.createChannel({ id: 'messages', name: 'Сообщения', importance: 4 });
-                await push.createChannel({ id: 'calls', name: 'Звонки и комнаты', importance: 5, vibration: true });
-                await push.createChannel({ id: 'silent', name: 'Режим сна', importance: 2 });
+                await push.createChannel({ id: 'messages', name: t('Сообщения'), importance: 4 });
+                await push.createChannel({ id: 'calls', name: t('Звонки и комнаты'), importance: 5, vibration: true });
+                await push.createChannel({ id: 'silent', name: t('Режим сна'), importance: 2 });
                 await push.removeAllListeners();
                 return new Promise(async (resolve, reject) => {
                     await push.addListener('registration', (token) => resolve(token.value));
@@ -1910,7 +2314,7 @@
                     const muted = data.muted || [];
                     const on = !!localStorage.getItem('pushToken') && (NATIVE || window.Notification?.permission === 'granted');
                     this.showPushButton(on);
-                    const types = [['messages', 'Сообщения и упоминания'], ['calls', 'Звонки'], ['rooms', 'Комнаты']]
+                    const types = [['messages', t('Сообщения и упоминания')], ['calls', t('Звонки')], ['rooms', t('Комнаты')]]
                         .filter(([type]) => chat || type !== 'calls');
                     types.forEach(([type, text]) => {
                         const label = this.makeElement('label', 'check');
@@ -1933,14 +2337,14 @@
                 const button = $('notify-enable');
                 button.dataset.on = on ? '1' : '';
                 button.className = on ? 'btn btn-danger' : 'btn btn-success';
-                button.textContent = on ? '🔕 Выключить на этом устройстве' : '🔔 Включить на этом устройстве';
+                button.textContent = on ? t('🔕 Выключить на этом устройстве') : t('🔔 Включить на этом устройстве');
             }
             
             async enablePush() {
-                if (!VAPID_KEY) return notify('Уведомления ещё не настроены: нужен VAPID-ключ');
+                if (!VAPID_KEY) return notify(t('Уведомления ещё не настроены: нужен VAPID-ключ'));
                 try {
                     const token = await this.pushToken();
-                    await setDoc(doc(db, 'pushTokens', this.state.currentUser.uid), { [TOKENS]: arrayUnion(token) }, { merge: true });
+                    await setDoc(doc(db, 'pushTokens', this.state.currentUser.uid), { [TOKENS]: arrayUnion(token), lang: LANG }, { merge: true });
                     localStorage.setItem('pushToken', token);
                     this.showPushButton(true);
                 } catch (error) {
@@ -1962,41 +2366,41 @@
                 const me = this.state.currentUser.uid;
                 const items = [];
                 const fail = (e) => this.showError(e);
-                items.push(['🔔 Уведомления', () => this.openNotifySettings()]);
+                items.push([t('🔔 Уведомления'), () => this.openNotifySettings()]);
                 if (!chat) {
-                    if (this.state.currentUser.username === ADMIN) items.push(['Очистить историю', () => this.clearHistory()]);
+                    if (this.state.currentUser.username === ADMIN) items.push([t('Очистить историю'), () => this.clearHistory()]);
                 } else if (chat.col === 'groups') {
                     const group = this.groups.find(g => g.id === chat.id);
                     if (!group) return;
                     if (this.isManager(group)) {
                         if (chat.channel) {
-                            items.push(['Удалить канал', () => this.deleteChannel(group, chat.channel)]);
+                            items.push([t('Удалить канал'), () => this.deleteChannel(group, chat.channel)]);
                         }
                         (group.channels || []).filter(c => c.type === 'call' || c.type === 'room').forEach(c =>
-                            items.push([`Удалить голосовой «${c.name}»`, () => this.deleteChannel(group, c.id)]));
-                        items.push(['⚙️ Настройки', () => this.openGroupSettings(group)],
-                            ['Изменить группу', () => this.openCreateGroup(group)],
-                            ['Очистить историю', () => this.clearHistory()]);
+                            items.push([t('Удалить голосовой «{0}»', c.name), () => this.deleteChannel(group, c.id)]));
+                        items.push([t('⚙️ Настройки'), () => this.openGroupSettings(group)],
+                            [t('Изменить группу'), () => this.openCreateGroup(group)],
+                            [t('Очистить историю'), () => this.clearHistory()]);
                     }
                     if (group.owner === me) {
-                        items.push(['Удалить группу', () => this.deleteGroup(group)]);
+                        items.push([t('Удалить группу'), () => this.deleteGroup(group)]);
                     } else {
-                        items.push(['Выйти из группы', async () => {
-                            if (!await ask('Выйти из группы?')) return;
+                        items.push([t('Выйти из группы'), async () => {
+                            if (!await ask(t('Выйти из группы?'))) return;
                             this.openChat(null);
                             updateDoc(doc(db, 'groups', group.id), { members: arrayRemove(me), admins: arrayRemove(me) }).catch(fail);
                         }]);
                     }
                 } else {
                     const blocked = this.isBlocked(me, chat.otherId);
-                    items.push(['Очистить историю', () => this.clearHistory()],
-                        ['Удалить из списка', () => {
+                    items.push([t('Очистить историю'), () => this.clearHistory()],
+                        [t('Удалить из списка'), () => {
                             if (this.chats.some(c => c.id === chat.id)) {
                                 updateDoc(doc(db, 'chats', chat.id), { hidden: arrayUnion(me) }).catch(fail);
                             }
                             this.openChat(null);
                         }],
-                        [blocked ? 'Разблокировать' : 'Заблокировать', () => {
+                        [blocked ? t('Разблокировать') : t('Заблокировать'), () => {
                             updateDoc(doc(db, 'users', me),
                                 { blocked: (blocked ? arrayRemove : arrayUnion)(chat.otherId) }).catch(fail);
                         }]);
@@ -2026,7 +2430,7 @@
             }
             
             async deleteGroup(group) {
-                if (!await ask('Удалить группу вместе со всеми сообщениями?')) return;
+                if (!await ask(t('Удалить группу вместе со всеми сообщениями?'))) return;
                 try {
                     for (const channel of [null, ...(group.channels || []).map(c => c.id)]) {
                         await this.wipe(this.messagesOf({ col: 'groups', id: group.id, channel }));
@@ -2052,7 +2456,7 @@
             showGroupPreview() {
                 $('group-preview').innerHTML = '';
                 $('group-preview').appendChild(this.makeAvatar(
-                    { displayName: $('group-name').value.trim() || 'Группа' }, this.groupPhoto));
+                    { displayName: $('group-name').value.trim() || t('Группа') }, this.groupPhoto));
             }
             
             // Без группы открывается создание, с группой — изменение
@@ -2063,8 +2467,8 @@
                 $('group-about').value = group?.about || '';
                 $('group-tag').value = '';
                 $('group-channels').value = '';
-                $('group-heading').textContent = group ? 'Изменить группу' : 'Новая группа';
-                $('group-create').textContent = group ? 'Сохранить' : 'Создать';
+                $('group-heading').textContent = group ? t('Изменить группу') : t('Новая группа');
+                $('group-create').textContent = group ? t('Сохранить') : t('Создать');
                 $('group-options').style.display = group ? 'none' : '';
                 this.showGroupPreview();
                 $('group-public').checked = false;
@@ -2080,23 +2484,23 @@
                 const tag = $('group-tag').value.trim().replace(/^&/, '');
                 const error = $('group-error');
                 const me = this.state.currentUser.uid;
-                if (!name) return void (error.textContent = 'Введите название группы');
+                if (!name) return void (error.textContent = t('Введите название группы'));
                 if (this.editId) {
                     try {
                         await updateDoc(doc(db, 'groups', this.editId), { name, photo: this.groupPhoto, about: $('group-about').value.trim() });
                         $('group-overlay').style.display = 'none';
                     } catch (e) {
-                        error.textContent = `Не удалось сохранить: ${e.code || e.message}`;
+                        error.textContent = t('Не удалось сохранить: {0}', e.code || e.message);
                     }
                     return;
                 }
                 if (isPublic && !/^[A-Za-z0-9_]{1,30}$/.test(tag)) {
-                    return void (error.textContent = '&имя: только английские буквы, цифры и _');
+                    return void (error.textContent = t('&имя: только английские буквы, цифры и _'));
                 }
                 try {
                     const ref = isPublic ? doc(db, 'groups', `p_${tag.toLowerCase()}`) : doc(collection(db, 'groups'));
                     if (isPublic && (await getDoc(ref)).exists()) {
-                        return void (error.textContent = 'Это &имя уже занято');
+                        return void (error.textContent = t('Это &имя уже занято'));
                     }
                     await setDoc(ref, {
                         name, photo: this.groupPhoto, about: $('group-about').value.trim(), isPublic, tag: isPublic ? tag : '',
@@ -2108,7 +2512,7 @@
                     $('group-overlay').style.display = 'none';
                     this.openGroup(ref.id);
                 } catch (e) {
-                    error.textContent = `Не удалось создать: ${e.code || e.message}`;
+                    error.textContent = t('Не удалось создать: {0}', e.code || e.message);
                 }
             }
             
@@ -2135,12 +2539,12 @@
                     const row = this.makeElement('div', 'member');
                     const info = this.makeElement('div', 'member-info');
                     info.appendChild(this.makeName('chat-item-name', profile));
-                    info.appendChild(this.makeElement('div', 'chat-item-last', ['владелец', 'админ', 'участник'][rank(id)]));
+                    info.appendChild(this.makeElement('div', 'chat-item-last', [t('владелец'), t('админ'), t('участник')][rank(id)]));
                     row.appendChild(this.makeAvatar(profile));
                     row.appendChild(info);
                     if (group.owner === me && id !== me) {
                         const isAdmin = rank(id) === 1;
-                        const button = this.makeElement('button', 'btn role-btn', isAdmin ? 'Снять админа' : 'Сделать админом');
+                        const button = this.makeElement('button', 'btn role-btn', isAdmin ? t('Снять админа') : t('Сделать админом'));
                         button.addEventListener('click', () => {
                             updateDoc(doc(db, 'groups', group.id),
                                 { admins: (isAdmin ? arrayRemove : arrayUnion)(id) })
@@ -2150,7 +2554,7 @@
                     }
                     // владельца не трогают, админа может убрать только владелец
                     if (this.isManager(group) && id !== me && rank(id) > 0 && (group.owner === me || rank(id) === 2)) {
-                        [['Удалить', false], ['В чёрный список', true]].forEach(([label, ban]) => {
+                        [[t('Удалить'), false], [t('В чёрный список'), true]].forEach(([label, ban]) => {
                             const button = this.makeElement('button', 'btn btn-danger role-btn', label);
                             button.addEventListener('click', () => this.removeMember(group, id, ban));
                             row.appendChild(button);
@@ -2159,16 +2563,16 @@
                     list.appendChild(row);
                 });
                 if (group.owner === me && group.banned?.length) {
-                    list.appendChild(this.makeElement('div', 'list-title', 'Чёрный список'));
-                    group.banned.forEach(id => this.addPerson(list, id, 'Убрать', () =>
+                    list.appendChild(this.makeElement('div', 'list-title', t('Чёрный список')));
+                    group.banned.forEach(id => this.addPerson(list, id, t('Убрать'), () =>
                         updateDoc(doc(db, 'groups', group.id), { banned: arrayRemove(id) })
                             .catch(e => this.showError(e))));
                 }
                 const callBanned = Object.keys(group.callBans || {}).filter(id => this.isCallBanned(group, id));
                 if (this.isManager(group) && callBanned.length) {
-                    list.appendChild(this.makeElement('div', 'list-title', 'Чёрный список звонков'));
+                    list.appendChild(this.makeElement('div', 'list-title', t('Чёрный список звонков')));
                     callBanned.forEach(id => this.addPerson(list, id,
-                        group.callBans[id] ? 'Убрать (5 мин)' : 'Убрать (навсегда)', () =>
+                        group.callBans[id] ? t('Убрать (5 мин)') : t('Убрать (навсегда)'), () =>
                         updateDoc(doc(db, 'groups', group.id), { [`callBans.${id}`]: deleteField() })
                             .catch(e => this.showError(e))));
                 }
@@ -2190,7 +2594,7 @@
             }
             
             async removeMember(group, uid, ban) {
-                if (!await ask(ban ? 'Удалить и занести в чёрный список?' : 'Удалить из группы?')) return;
+                if (!await ask(ban ? t('Удалить и занести в чёрный список?') : t('Удалить из группы?'))) return;
                 const change = { members: arrayRemove(uid) };
                 if (group.owner === this.state.currentUser.uid) change.admins = arrayRemove(uid);
                 if (ban) change.banned = arrayUnion(uid);
@@ -2203,8 +2607,8 @@
                 const me = this.state.currentUser.uid;
                 list.innerHTML = '';
                 const blocked = this.users.get(me)?.blocked || [];
-                if (blocked.length) list.appendChild(this.makeElement('div', 'list-title', 'Заблокированные'));
-                blocked.forEach(uid => this.addPerson(list, uid, 'Разблокировать', async () => {
+                if (blocked.length) list.appendChild(this.makeElement('div', 'list-title', t('Заблокированные')));
+                blocked.forEach(uid => this.addPerson(list, uid, t('Разблокировать'), async () => {
                     try {
                         await updateDoc(doc(db, 'users', me), { blocked: arrayRemove(uid) });
                         this.renderBlocked();
@@ -2233,12 +2637,12 @@
                         this.nameOf(u).toLowerCase().includes(text)).map(([id]) => id)
                     : this.chats.map(c => c.otherId);
                 ids.filter(id => !group.members.includes(id) && !group.banned?.includes(id)).slice(0, 20).forEach(id => {
-                    this.addItem(this.users.get(id) || {}, 'Пригласить', 0, false, () => {
+                    this.addItem(this.users.get(id) || {}, t('Пригласить'), 0, false, () => {
                         updateDoc(doc(db, 'groups', group.id), { members: arrayUnion(id) })
                             .catch(e => this.showError(e));
                     }, list);
                 });
-                if (!list.children.length) list.appendChild(this.makeElement('div', 'list-note', 'Никого не найдено'));
+                if (!list.children.length) list.appendChild(this.makeElement('div', 'list-note', t('Никого не найдено')));
             }
             
             openGroup(id, channel = null) {
@@ -2261,7 +2665,7 @@
             
             renderGlobalChannels(bar) {
                 bar.style.display = 'flex';
-                [['chat', '# чат'], ['announcements', '📢 объявления'], ['memes', '🖼️ мемы'], ['releases', '🚀 релизы']].forEach(([id, label]) => {
+                [['chat', t('# чат')], ['announcements', t('📢 объявления')], ['memes', t('🖼️ мемы')], ['releases', t('🚀 релизы')]].forEach(([id, label]) => {
                     const button = this.makeElement('button', id === this.globalChannel ? 'channel-btn active' : 'channel-btn', label);
                     button.addEventListener('click', () => this.openGlobal(id));
                     const count = id !== this.globalChannel && this.sectionUnread(id);
@@ -2292,27 +2696,27 @@
                     bar.appendChild(button);
                     return button;
                 };
-                [{ id: null, name: 'общий' }, ...channels].forEach(c => {
+                [{ id: null, name: t('общий') }, ...channels].forEach(c => {
                     const count = c.id !== current && this.groupUnread(group, c.id || 'general');
                     const badge = (button) => { if (count) button.appendChild(this.makeElement('span', 'badge', count)); };
                     if (isText(c)) return badge(add(`${group.private?.[c.id] ? '🔒 ' : '# '}${c.name}`, c.id === current, () => this.openGroup(group.id, c.id)));
                     add(`${group.private?.[c.id] ? '🔒' : ''}${c.type === 'room' ? '🏠' : '🔊'} ${c.name}`, false, () => this.joinVoice(group, c));
                 });
                 if (this.isManager(group)) {
-                    const plus = add('+ канал', false, () => {
+                    const plus = add(t('+ канал'), false, () => {
                         const place = plus.getBoundingClientRect();
-                        this.showMenu([['# Текстовый канал', () => this.addChannel(group.id, 'text')],
-                            ['🔊 Голосовой: звонок', () => this.addChannel(group.id, 'call')],
-                            ['🏠 Голосовой: большая комната', () => this.addChannel(group.id, 'room')]],
+                        this.showMenu([[t('# Текстовый канал'), () => this.addChannel(group.id, 'text')],
+                            [t('🔊 Голосовой: звонок'), () => this.addChannel(group.id, 'call')],
+                            [t('🏠 Голосовой: большая комната'), () => this.addChannel(group.id, 'room')]],
                             place.left, place.bottom + 5);
                     });
                 }
             }
             
             async addChannel(groupId, type) {
-                const name = (await askText('Название канала:'))?.trim().slice(0, 30);
+                const name = (await askText(t('Название канала:')))?.trim().slice(0, 30);
                 if (!name) return;
-                const closed = await ask('Сделать канал частным? Его увидят только те, кого вы добавите.', { ok: 'Частный', cancel: 'Открытый' });
+                const closed = await ask(t('Сделать канал частным? Его увидят только те, кого вы добавите.'), { ok: t('Частный'), cancel: t('Открытый') });
                 const id = `c${Date.now()}`;
                 const data = { channels: arrayUnion({ id, name, type }) };
                 if (closed) data[`private.${id}`] = [this.state.currentUser.uid];
@@ -2332,7 +2736,7 @@
             async joinVoice(group, channel) {
                 const me = this.state.currentUser.uid;
                 const id = `${group.id}__${channel.id}`;
-                if (this.isCallBanned(group, me)) return notify('Вам запрещён вход в звонки этой группы');
+                if (this.isCallBanned(group, me)) return notify(t('Вам запрещён вход в звонки этой группы'));
                 if (!await this.canSwitch(id)) return;
                 const ref = doc(db, 'sessions', id);
                 const fresh = { id, kind: channel.type, col: 'groups', group: group.id, channel: channel.id,
@@ -2354,7 +2758,7 @@
             }
             
             async deleteChannel(group, id) {
-                if (!await ask('Удалить канал вместе с сообщениями?')) return;
+                if (!await ask(t('Удалить канал вместе с сообщениями?'))) return;
                 try {
                     await this.wipe(this.messagesOf({ col: 'groups', id: group.id, channel: id }));
                     await updateDoc(doc(db, 'groups', group.id),
@@ -2435,7 +2839,7 @@
                     this.newPhoto = await this.squarePhoto(file);
                     this.showPhotoPreview();
                 } catch (error) {
-                    this.profileError.textContent = 'Не удалось открыть фото, попробуйте JPG или PNG';
+                    this.profileError.textContent = t('Не удалось открыть фото, попробуйте JPG или PNG');
                 }
             }
             
@@ -2454,7 +2858,7 @@
             async saveChanges() {
                 const displayName = this.profileName.value.trim();
                 if (!displayName || displayName.length > 30) {
-                    this.profileError.textContent = 'Имя должно быть от 1 до 30 символов';
+                    this.profileError.textContent = t('Имя должно быть от 1 до 30 символов');
                     return;
                 }
                 try {
@@ -2462,7 +2866,7 @@
                         { displayName, photo: this.newPhoto, about: $('profile-about').value.trim() });
                     this.closeProfile();
                 } catch (error) {
-                    this.profileError.textContent = `Не удалось сохранить: ${error.code || error.message}`;
+                    this.profileError.textContent = t('Не удалось сохранить: {0}', error.code || error.message);
                 }
             }
             
@@ -2482,14 +2886,14 @@
                     const found = [...this.users].filter(([uid, u]) => uid !== me &&
                         (u.username.toLowerCase().includes(search) ||
                          this.nameOf(u).toLowerCase().includes(search))).slice(0, 20);
-                    found.forEach(([uid, u]) => this.addItem(u, 'Написать сообщение', 0,
+                    found.forEach(([uid, u]) => this.addItem(u, t('Написать сообщение'), 0,
                         false, () => this.openChat(uid)));
                     const groups = this.publicGroups.filter(g => g.tag.toLowerCase().includes(search) ||
                         g.name.toLowerCase().includes(search)).slice(0, 20);
                     groups.forEach(g => {
                         const joined = g.members.includes(me);
                         const banned = g.banned?.includes(me);
-                        this.addItem(this.groupProfile(g), banned ? 'Вы в чёрном списке' : joined ? 'Вы участник' : 'Вступить в группу', 0, false,
+                        this.addItem(this.groupProfile(g), banned ? t('Вы в чёрном списке') : joined ? t('Вы участник') : t('Вступить в группу'), 0, false,
                             async () => {
                                 try {
                                     if (banned) return;
@@ -2500,12 +2904,12 @@
                                 }
                             });
                     });
-                    if (!found.length && !groups.length) this.addNote('Никого не найдено');
+                    if (!found.length && !groups.length) this.addNote(t('Никого не найдено'));
                     return;
                 }
                 const last = this.globalMessages[this.globalMessages.length - 1];
-                this.addItem({ displayName: 'Глобальный чат' },
-                    last ? `${this.nameOf(this.profileOf(last.sender))}: ${last.text}` : 'Пока нет сообщений',
+                this.addItem({ displayName: t('Глобальный чат') },
+                    last ? `${this.nameOf(this.profileOf(last.sender))}: ${t.stored(last.text)}` : t('Пока нет сообщений'),
                     this.globalTotal(), !this.activeChat, () => this.openChat(null), this.chatList,
                     this.globalUnread() && this.globalMessages.slice(-this.globalUnread()).some(m => this.mentions(m.text)));
                 [...this.chats.filter(c => !c.hidden?.includes(me)), ...this.groups]
@@ -2513,9 +2917,9 @@
                     .forEach(chat => {
                         const isGroup = !chat.otherId;
                         const preview = chat.lastText
-                            ? (chat.lastSender === me ? 'Вы: ' : '') + chat.lastText
-                            : 'Пока нет сообщений';
-                        this.addItem(isGroup ? this.groupProfile(chat) : this.users.get(chat.otherId) || { displayName: 'Удалённый аккаунт' },
+                            ? (chat.lastSender === me ? t('Вы: ') : '') + t.stored(chat.lastText)
+                            : t('Пока нет сообщений');
+                        this.addItem(isGroup ? this.groupProfile(chat) : this.users.get(chat.otherId) || { displayName: t('Удалённый аккаунт') },
                             preview, isGroup ? this.groupUnread(chat) : chat.unread?.[me] || 0, this.activeChat?.id === chat.id,
                             () => isGroup ? this.openGroup(chat.id) : this.openChat(chat.otherId),
                             this.chatList, (isGroup ? this.groupUnread(chat) : chat.unread?.[me]) && chat.mentions?.[me]);
@@ -2563,6 +2967,16 @@
                 }
             }
             
+            async setLanguage(value) {
+                localStorage.setItem('lang', value);
+                // сервер должен знать язык, чтобы присылать уведомления на нём
+                if (localStorage.getItem('pushToken')) {
+                    await Promise.race([setDoc(doc(db, 'pushTokens', this.state.currentUser.uid), { lang: value }, { merge: true })
+                        .catch(e => console.warn(e)), new Promise(done => setTimeout(done, 2000))]);
+                }
+                location.reload();
+            }
+            
             renderSettings() {
                 const me = this.myProfile();
                 const box = $('tab-settings');
@@ -2590,26 +3004,32 @@
                     box.appendChild(button);
                     box.appendChild(body);
                 };
-                title('О себе');
+                title('Язык / Language');
+                const language = this.makeElement('select', 'form-control');
+                language.id = 'language';
+                [['ru', 'Русский'], ['en', 'English']].forEach(([value, label]) => language.add(new Option(label, value, false, value === LANG)));
+                language.addEventListener('change', () => this.setLanguage(language.value));
+                box.appendChild(language);
+                title(t('О себе'));
                 const about = this.makeElement('textarea', 'form-control about-input');
                 about.maxLength = 200;
-                about.placeholder = 'Расскажите о себе';
+                about.placeholder = t('Расскажите о себе');
                 about.value = me.about || '';
                 box.appendChild(about);
-                const save = this.makeElement('button', 'btn btn-success settings-btn', 'Сохранить');
+                const save = this.makeElement('button', 'btn btn-success settings-btn', t('Сохранить'));
                 save.addEventListener('click', async () => {
-                    if (await this.saveMine({ about: about.value.trim() })) save.textContent = 'Сохранено ✓';
+                    if (await this.saveMine({ about: about.value.trim() })) save.textContent = t('Сохранено ✓');
                 });
-                about.addEventListener('input', () => save.textContent = 'Сохранить');
+                about.addEventListener('input', () => save.textContent = t('Сохранить'));
                 box.appendChild(save);
-                section('🔒 Приватность', [check('Отображать меня в глобальном списке чатов', '', me.listed !== false,
+                section(t('🔒 Приватность'), [check(t('Отображать меня в глобальном списке чатов'), '', me.listed !== false,
                     (on) => this.saveMine({ listed: on }))]);
-                section('📶 Настройки сети', [
-                    check('Показывать, что я в сети', 'Без галочки все видят «не в сети»', me.showOnline !== false,
+                section(t('📶 Настройки сети'), [
+                    check(t('Показывать, что я в сети'), t('Без галочки все видят «не в сети»'), me.showOnline !== false,
                         (on) => this.saveMine({ showOnline: on })),
-                    check('Не беспокоить', 'Уведомления и окна вызовов не приходят', !!me.dnd,
+                    check(t('Не беспокоить'), t('Уведомления и окна вызовов не приходят'), !!me.dnd,
                         (on) => this.saveMine({ dnd: on })),
-                    check('Режим сна', 'Уведомления приходят без звука, окна вызовов не всплывают', !!me.sleep,
+                    check(t('Режим сна'), t('Уведомления приходят без звука, окна вызовов не всплывают'), !!me.sleep,
                         (on) => this.saveMine({ sleep: on }))]);
             }
             
@@ -2617,9 +3037,9 @@
             openAccountForm(mode) {
                 const me = this.state.currentUser.username;
                 const forms = {
-                    name: ['Изменить #', 'Сменить #', `⚠️ Менять # можно только раз в неделю. Сейчас у вас #${me}. Старый # сможет занять любой. На других устройствах нужно будет войти заново.`, ['name', 'old']],
-                    password: ['Изменить пароль', 'Сменить пароль', '', ['old', 'new', 'repeat']],
-                    delete: ['Удалить аккаунт', 'Удалить аккаунт', `⚠️ Это действие нельзя отменить. Ваш # (#${me}) станет свободным, и его сможет занять любой. Ваши сообщения останутся с подписью «Удалённый аккаунт».`, ['old']]
+                    name: [t('Изменить #'), t('Сменить #'), t('⚠️ Менять # можно только раз в неделю. Сейчас у вас #{0}. Старый # сможет занять любой. На других устройствах нужно будет войти заново.', me), ['name', 'old']],
+                    password: [t('Изменить пароль'), t('Сменить пароль'), '', ['old', 'new', 'repeat']],
+                    delete: [t('Удалить аккаунт'), t('Удалить аккаунт'), t('⚠️ Это действие нельзя отменить. Ваш # (#{0}) станет свободным, и его сможет занять любой. Ваши сообщения останутся с подписью «Удалённый аккаунт».', me), ['old']]
                 };
                 const [title, ok, note, shown] = forms[mode];
                 $('account-title').textContent = title;
@@ -2642,12 +3062,12 @@
             async submitAccountForm(mode) {
                 const fail = (text) => $('account-error').textContent = text;
                 const [name, old, next, repeat] = ['name', 'old', 'new', 'repeat'].map(id => $(`account-${id}`).value.trim());
-                if (mode === 'name' && !/^[A-Za-z0-9_]{1,30}$/.test(name)) return fail('В # можно использовать только английские буквы, цифры и _');
-                if (mode === 'name' && name === this.state.currentUser.username) return fail('Это ваш нынешний #');
-                if (!old) return fail('Введите текущий пароль');
-                if (mode === 'password' && next.length < 6) return fail('Новый пароль должен содержать минимум 6 символов');
-                if (mode === 'password' && next !== repeat) return fail('Пароли не совпадают');
-                if (mode === 'delete' && !await ask('Удалить аккаунт навсегда? Отменить это будет нельзя.', { ok: 'Удалить' })) return;
+                if (mode === 'name' && !/^[A-Za-z0-9_]{1,30}$/.test(name)) return fail(t('В # можно использовать только английские буквы, цифры и _'));
+                if (mode === 'name' && name === this.state.currentUser.username) return fail(t('Это ваш нынешний #'));
+                if (!old) return fail(t('Введите текущий пароль'));
+                if (mode === 'password' && next.length < 6) return fail(t('Новый пароль должен содержать минимум 6 символов'));
+                if (mode === 'password' && next !== repeat) return fail(t('Пароли не совпадают'));
+                if (mode === 'delete' && !await ask(t('Удалить аккаунт навсегда? Отменить это будет нельзя.'), { ok: t('Удалить') })) return;
                 const busy = (on) => $('account-ok').disabled = $('account-close').disabled = on;
                 busy(true);
                 fail('');
@@ -2656,11 +3076,11 @@
                     if (mode === 'password') {
                         await updatePassword(auth.currentUser, next);
                         $('account-overlay').style.display = 'none';
-                        return notify('Пароль изменён');
+                        return notify(t('Пароль изменён'));
                     }
                     await auth.currentUser.getIdToken(true);
                     const started = await this.accountRequest(mode === 'name' ? { account: 'rename', to: name } : { account: 'delete' });
-                    $('account-error').textContent = 'Подождите, не закрывайте приложение...';
+                    $('account-error').textContent = t('Подождите, не закрывайте приложение...');
                     this.stopListening();
                     // после смены # старый вход больше не действует
                     if (mode === 'name') await signInWithEmailAndPassword(auth, await usernameToEmail(name), old);
@@ -2668,7 +3088,7 @@
                 } catch (error) {
                     busy(false);
                     fail(error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password'
-                        ? 'Неверный текущий пароль' : error.code ? errorText(error) : error.message);
+                        ? t('Неверный текущий пароль') : error.code ? errorText(error) : error.message);
                 }
             }
             
@@ -2677,12 +3097,12 @@
                 try {
                     response = await fetch(PUSH_URL, { method: 'POST',
                         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await auth.currentUser.getIdToken()}` },
-                        body: JSON.stringify(body) });
+                        body: JSON.stringify({ ...body, lang: LANG }) });
                 } catch (error) {
-                    throw new Error('Нет связи с сервером');
+                    throw new Error(t('Нет связи с сервером'));
                 }
                 const text = await response.text();
-                if (!response.ok) throw new Error(text);
+                if (!response.ok) throw new Error(t.server(text));
                 return JSON.parse(text);
             }
             
@@ -2702,7 +3122,7 @@
                     location.reload();
                     return;
                 }
-                throw new Error('Не удалось закончить, перезайдите в аккаунт');
+                throw new Error(t('Не удалось закончить, перезайдите в аккаунт'));
             }
             
             // Незаконченная смена # или удаление продолжается после входа
@@ -2720,11 +3140,11 @@
                 photo.appendChild(this.makeAvatar(me));
                 box.appendChild(photo);
                 box.appendChild(this.makeName('profile-username', me));
-                box.appendChild(this.makeElement('div', 'about-text', me.about || 'О себе пока ничего нет'));
-                const button = this.makeElement('button', 'btn settings-btn', 'Изменить имя и фото');
+                box.appendChild(this.makeElement('div', 'about-text', me.about || t('О себе пока ничего нет')));
+                const button = this.makeElement('button', 'btn settings-btn', t('Изменить имя и фото'));
                 button.addEventListener('click', () => this.openProfile());
                 box.appendChild(button);
-                [['Изменить #', 'name', 'btn'], ['Изменить пароль', 'password', 'btn'], ['Удалить аккаунт', 'delete', 'btn btn-danger']].forEach(([text, mode, style]) => {
+                [[t('Изменить #'), 'name', 'btn'], [t('Изменить пароль'), 'password', 'btn'], [t('Удалить аккаунт'), 'delete', 'btn btn-danger']].forEach(([text, mode, style]) => {
                     const action = this.makeElement('button', `${style} settings-btn`, text);
                     action.addEventListener('click', () => this.openAccountForm(mode));
                     box.appendChild(action);
@@ -2738,23 +3158,23 @@
             }
             
             statusOf(profile) {
-                if (profile.dnd) return ['status dnd', 'не беспокоить'];
-                if (profile.sleep) return ['status sleep', 'спит 🌙'];
+                if (profile.dnd) return ['status dnd', t('не беспокоить')];
+                if (profile.sleep) return ['status sleep', t('спит 🌙')];
                 return profile.showOnline !== false && this.isOnline(profile)
-                    ? ['status online', 'в сети'] : ['status', 'не в сети'];
+                    ? ['status online', t('в сети')] : ['status', t('не в сети')];
             }
             
 // ---- Релизы: файлы до 25 МБ хранятся в базе частями ----
             async uploadRelease(file) {
-                if (file.size > 25 * 1024 * 1024) return notify('Файл слишком большой: максимум 25 МБ');
-                if (!file.size) return notify('Файл пустой');
-                if (this.uploading) return notify('Дождитесь окончания прошлой загрузки');
+                if (file.size > 25 * 1024 * 1024) return notify(t('Файл слишком большой: максимум 25 МБ'));
+                if (!file.size) return notify(t('Файл пустой'));
+                if (this.uploading) return notify(t('Дождитесь окончания прошлой загрузки'));
                 this.uploading = true;
                 const size = 900000, count = Math.ceil(file.size / size);
                 const id = doc(collection(db, 'releaseFiles')).id;
                 try {
                     for (let i = 0; i < count; i++) {
-                        this.messageInput.placeholder = `Загрузка файла: ${Math.round(i / count * 100)}%`;
+                        this.messageInput.placeholder = t('Загрузка файла: {0}%', Math.round(i / count * 100));
                         const part = new Uint8Array(await file.slice(i * size, (i + 1) * size).arrayBuffer());
                         await setDoc(doc(db, 'releaseFiles', id, 'chunks', String(i)), { data: Bytes.fromUint8Array(part) });
                     }
@@ -2777,9 +3197,9 @@
                 try {
                     const chunks = [];
                     for (let i = 0; i < parts.count; i++) {
-                        button.textContent = `Скачивание: ${Math.round(i / parts.count * 100)}%`;
+                        button.textContent = t('Скачивание: {0}%', Math.round(i / parts.count * 100));
                         const data = (await getDoc(doc(db, 'releaseFiles', parts.id, 'chunks', String(i)))).data();
-                        if (!data) throw new Error('Часть файла не найдена');
+                        if (!data) throw new Error(t('Часть файла не найдена'));
                         chunks.push(data.data);
                     }
                     if (NATIVE) {
@@ -2821,7 +3241,7 @@
                 try {
                     if ((await getDoc(doc(db, 'verified', this.state.currentUser.uid))).exists()) {
                         $('verify-step-phone').style.display = 'none';
-                        $('verify-note').textContent = '✅ Вы уже прошли проверку';
+                        $('verify-note').textContent = t('✅ Вы уже прошли проверку');
                     }
                 } catch (error) {
                     console.warn(error);
@@ -2830,16 +3250,16 @@
             
             async emailRequest(body, button) {
                 button.disabled = true;
-                $('verify-note').textContent = 'Подождите...';
+                $('verify-note').textContent = t('Подождите...');
                 let ok = false;
                 try {
                     const response = await fetch(PUSH_URL, { method: 'POST',
                         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await auth.currentUser.getIdToken()}` },
-                        body: JSON.stringify(body) });
-                    $('verify-note').textContent = await response.text();
+                        body: JSON.stringify({ ...body, lang: LANG }) });
+                    $('verify-note').textContent = t.server(await response.text());
                     ok = response.ok;
                 } catch (error) {
-                    $('verify-note').textContent = 'Нет связи с сервером';
+                    $('verify-note').textContent = t('Нет связи с сервером');
                 }
                 button.disabled = false;
                 return ok;
@@ -2854,10 +3274,10 @@
             
             async checkCode() {
                 const code = $('verify-code').value.trim();
-                if (!/^\d{6}$/.test(code)) return void ($('verify-note').textContent = 'Нужно 6 цифр');
+                if (!/^\d{6}$/.test(code)) return void ($('verify-note').textContent = t('Нужно 6 цифр'));
                 if (!await this.emailRequest({ email: 'check', code }, $('verify-check'))) return;
                 $('verify-step-code').style.display = 'none';
-                $('verify-note').textContent = '✅ Проверка пройдена';
+                $('verify-note').textContent = t('✅ Проверка пройдена');
             }
             
 // ---- Ответы и реакции ----
@@ -2925,14 +3345,14 @@
                 const bar = $('reply-bar');
                 bar.style.display = this.replyTo ? 'flex' : 'none';
                 if (this.replyTo) {
-                    $('reply-text').textContent = `↩ ${this.nameOf(this.profileOf(this.replyTo.sender))}: ${this.replyTo.text}`;
+                    $('reply-text').textContent = `↩ ${this.nameOf(this.profileOf(this.replyTo.sender))}: ${t.stored(this.replyTo.text)}`;
                 }
             }
             
             quote(reply) {
                 const box = this.makeElement('div', 'quote');
                 box.appendChild(this.makeElement('b', '', this.nameOf(this.profileOf(reply.sender))));
-                box.appendChild(this.makeElement('div', 'chat-item-last', reply.text));
+                box.appendChild(this.makeElement('div', 'chat-item-last', t.stored(reply.text)));
                 box.addEventListener('click', (e) => {
                     if (e.defaultPrevented) return;
                     const row = [...this.messagesContainer.children].find(r => r.dataset.id === reply.id);
@@ -2980,10 +3400,10 @@
                 const photo = this.makeElement('div', 'profile-photo');
                 photo.appendChild(this.makeAvatar(this.groupProfile(group)));
                 body.appendChild(photo);
-                body.appendChild(this.makeElement('div', 'profile-username', `&${group.tag} · участников: ${group.members.length}`));
+                body.appendChild(this.makeElement('div', 'profile-username', t('&{0} · участников: {1}', group.tag, group.members.length)));
                 if (group.about) body.appendChild(this.makeElement('div', 'about-text', group.about));
                 const joined = group.members.includes(me), banned = group.banned?.includes(me);
-                const button = this.cardButton(banned ? 'Вы в чёрном списке' : joined ? 'Открыть' : 'Вступить', async () => {
+                const button = this.cardButton(banned ? t('Вы в чёрном списке') : joined ? t('Открыть') : t('Вступить'), async () => {
                     try {
                         if (!joined) await updateDoc(doc(db, 'groups', group.id), { members: arrayUnion(me) });
                         $('person-overlay').style.display = 'none';
@@ -2997,7 +3417,7 @@
             }
             
             openEveryone() {
-                $('person-title').textContent = 'Все пользователи';
+                $('person-title').textContent = t('Все пользователи');
                 const body = $('person-body');
                 body.innerHTML = '';
                 [...this.users.values()]
@@ -3119,13 +3539,13 @@
                     });
                     this.messageMenu.appendChild(button);
                 };
-                if (this.can('write')) add('Ответить', () => this.startReply(msg));
-                if (!msg.file && !msg.parts) add('Копировать', () => navigator.clipboard.writeText(msg.text)
-                    .catch(() => notify('Не удалось скопировать')));
-                if (!msg.file && !msg.parts && (own || admin)) add('Изменить', () => this.editMessage(msg, chat));
+                if (this.can('write')) add(t('Ответить'), () => this.startReply(msg));
+                if (!msg.file && !msg.parts) add(t('Копировать'), () => navigator.clipboard.writeText(msg.text)
+                    .catch(() => notify(t('Не удалось скопировать'))));
+                if (!msg.file && !msg.parts && (own || admin)) add(t('Изменить'), () => this.editMessage(msg, chat));
                 const manager = chat?.col === 'groups' &&
                     this.isManager(this.groups.find(g => g.id === chat.id));
-                if (own || admin || manager || chat?.col === 'chats') add('Удалить', () => this.deleteMessage(msg, chat));
+                if (own || admin || manager || chat?.col === 'chats') add(t('Удалить'), () => this.deleteMessage(msg, chat));
                 
                 const place = () => {
                     this.messageMenu.style.left = `${Math.max(5, Math.min(x, window.innerWidth - this.messageMenu.offsetWidth - 5))}px`;
@@ -3139,7 +3559,7 @@
             makeContent(msg) {
                 if (msg.parts) {
                     const button = this.makeElement('button', 'btn release-btn',
-                        `⬇️ ${msg.parts.name} (${(msg.parts.size / 1048576).toFixed(1)} МБ)`);
+                        t('⬇️ {0} ({1} МБ)', msg.parts.name, (msg.parts.size / 1048576).toFixed(1)));
                     button.addEventListener('click', (e) => {
                         if (!e.defaultPrevented) this.downloadRelease(msg.parts, button);
                     });
@@ -3178,7 +3598,7 @@
             
             openAttachMenu() {
                 this.messageMenu.innerHTML = '';
-                [['Картинка', this.imageInput, 'photo'], ['Файл', this.fileInput, 'file']].filter(item => this.can(item[2]) && (this.activeChat || item[2] === 'photo' ||
+                [[t('Картинка'), this.imageInput, 'photo'], [t('Файл'), this.fileInput, 'file']].filter(item => this.can(item[2]) && (this.activeChat || item[2] === 'photo' ||
                     this.state.currentUser.username === ADMIN)).forEach(([label, input]) => {
                     const button = this.makeElement('button', 'menu-btn', label);
                     button.addEventListener('click', () => {
@@ -3206,7 +3626,7 @@
                 }
                 if (!chat && this.state.currentUser.username !== ADMIN && !(channel === 'memes' && isImage)) return;
                 if (!isImage && file.size > 500 * 1024) {
-                    notify('Файл слишком большой: максимум 500 КБ');
+                    notify(t('Файл слишком большой: максимум 500 КБ'));
                     return;
                 }
                 try {
@@ -3217,7 +3637,7 @@
                         file: { type: isImage ? 'image' : 'file', name: isImage ? 'photo.jpg' : name, data }
                     }, undefined, channel);
                 } catch (error) {
-                    notify(isImage ? 'Не удалось открыть картинку, попробуйте JPG или PNG' : 'Не удалось прочитать файл');
+                    notify(isImage ? t('Не удалось открыть картинку, попробуйте JPG или PNG') : t('Не удалось прочитать файл'));
                 }
             }
             
@@ -3274,11 +3694,11 @@
                     recorder.start();
                     voice.started = Date.now();
                     this.micBtn.classList.add('recording');
-                    this.showVoiceBar(false, 'Идёт запись... (до 60 секунд)');
+                    this.showVoiceBar(false, t('Идёт запись... (до 60 секунд)'));
                     voice.timer = setTimeout(() => this.stopRecording(), 60000);
                 } catch (error) {
                     if (this.voice === voice) this.voice = null;
-                    notify('Нет доступа к микрофону');
+                    notify(t('Нет доступа к микрофону'));
                 }
             }
             
@@ -3350,10 +3770,10 @@
             }
             
             async editMessage(msg, chat) {
-                const text = (await askText('Изменить сообщение:', msg.text))?.trim();
+                const text = (await askText(t('Изменить сообщение:'), msg.text))?.trim();
                 if (!text || text === msg.text) return;
                 if (text.length > 1000) {
-                    notify('Сообщение должно быть не длиннее 1000 символов');
+                    notify(t('Сообщение должно быть не длиннее 1000 символов'));
                     return;
                 }
                 try {
@@ -3365,7 +3785,7 @@
             }
             
             async deleteMessage(msg, chat) {
-                if (!await ask('Удалить сообщение?')) return;
+                if (!await ask(t('Удалить сообщение?'))) return;
                 try {
                     if (msg.parts) await this.deleteParts(msg.parts);
                     await deleteDoc(msg.ref);
@@ -3391,7 +3811,7 @@
             
             async clearHistory() {
                 const chat = this.activeChat;
-                if (!await ask('Удалить всю историю этого чата у всех участников?')) return;
+                if (!await ask(t('Удалить всю историю этого чата у всех участников?'))) return;
                 try {
                     if (!chat && this.globalChannel === 'releases') {
                         for (const msg of this.feeds.releases) if (msg.parts) await this.deleteParts(msg.parts);
@@ -3418,7 +3838,7 @@
                 messageEl.appendChild(sender);
                 if (msg.reply) messageEl.appendChild(this.quote(msg.reply));
                 messageEl.appendChild(this.makeContent(msg));
-                messageEl.appendChild(this.makeElement('div', 'message-time', (msg.edited ? 'изменено ' : '') + formatTime(new Date(msg.time))));
+                messageEl.appendChild(this.makeElement('div', 'message-time', (msg.edited ? t('изменено ') : '') + formatTime(new Date(msg.time))));
                 const chips = this.reactionChips(msg);
                 if (chips) messageEl.appendChild(chips);
                 this.bindMenu(messageEl, msg);
@@ -3435,7 +3855,7 @@
                 if (!text || !this.state.currentUser) return;
                 
                 if (text.length > 1000) {
-                    notify('Сообщение должно быть не длиннее 1000 символов');
+                    notify(t('Сообщение должно быть не длиннее 1000 символов'));
                     return;
                 }
                 
@@ -3451,7 +3871,7 @@
                 if (!this.can(right, chat) ||
                     (!content.file && !this.can('emoji', chat) && /\p{Extended_Pictographic}/u.test(content.text))) {
                     onFail();
-                    notify(right === 'write' && this.can('write', chat) ? 'Эмодзи здесь запрещены' : 'Это здесь запрещено');
+                    notify(right === 'write' && this.can('write', chat) ? t('Эмодзи здесь запрещены') : t('Это здесь запрещено'));
                     return;
                 }
                 const reply = this.replyTo;
@@ -3465,7 +3885,7 @@
                 };
                 const failed = (error) => {
                     onFail();
-                    notify(`Сообщение не отправлено: ${error.code}`);
+                    notify(t('Сообщение не отправлено: {0}', error.code));
                 };
                 
                 if (!chat) {
@@ -3476,12 +3896,12 @@
                 const me = this.state.currentUser.uid;
                 if (chat.col === 'chats' && this.isBlocked(me, chat.otherId)) {
                     onFail();
-                    notify('Сначала разблокируйте этого человека');
+                    notify(t('Сначала разблокируйте этого человека'));
                     return;
                 }
                 if (chat.col === 'chats' && this.isBlocked(chat.otherId, me)) {
                     onFail();
-                    notify('Этот человек вас заблокировал');
+                    notify(t('Этот человек вас заблокировал'));
                     return;
                 }
                 const members = chat.col === 'chats' ? chat.members
@@ -3799,7 +4219,7 @@
             } else {
                 box('#2a8c65', 5, 1015, 70, 110, 8);
                 g.fillStyle = '#fff'; g.font = 'bold 18px sans-serif'; g.textAlign = 'center';
-                g.fillText('← ВЫХОД', 40, 1075);
+                g.fillText(t('← ВЫХОД'), 40, 1075);
             }
             map.CABINS.forEach((c, i) => {
                 const [main, light, floor] = ROOM_COLORS[i % 5];
@@ -3826,7 +4246,7 @@
                     box('#1d1b4b', x + 85, y + 12, 46, 26, 4); box('#8fd8ea', x + 89, y + 16, 38, 18, 2);
                     dot('#fff', x + 205, y + 25, 11); dot('#e8556d', x + 205, y + 25, 4);
                     g.fillStyle = '#fff'; g.font = 'bold 16px sans-serif'; g.textAlign = 'center';
-                    g.fillText('РЕСЕПШЕН', cx, y + h - 7);
+                    g.fillText(t('РЕСЕПШЕН'), cx, y + h - 7);
                 } else if (type === 'fountain') {
                     solid('#d9d2c5', x, y, w, h, 60);
                     dot('#3bb4e8', cx, cy, 48); dot('#7fd4f5', cx, cy, 32); dot('#d9d2c5', cx, cy, 14); dot('#fff', cx, cy, 7);
@@ -3889,7 +4309,7 @@
             wall(x, y, x + 219, y), wall(x + 381, y, x + w, y)];
         const MEGA = (() => {
             const at = block(3, 3);
-            const mansion = { id: 'mansion', x: at.x + 50, y: at.y + 90, w: 600, h: 520, label: 'Особняк', door: wall(at.x + 280, at.y + 90, at.x + 420, at.y + 90) };
+            const mansion = { id: 'mansion', x: at.x + 50, y: at.y + 90, w: 600, h: 520, label: t('Особняк'), door: wall(at.x + 280, at.y + 90, at.x + 420, at.y + 90) };
             const WALLS = homeWalls(mansion), THINGS = [[mansion.x + 440, mansion.y + 390, 130, 120, 'piano']], SPOTS = [];
             homeFurniture(THINGS, SPOTS, mansion, '#c9973f');
             for (let i = 0; i < 7; i++) {
@@ -4039,7 +4459,7 @@
         
 // ---- Свои окна вместо системных ----
         let closeDialog = null;
-        function showDialog(text, { ok = 'Да', cancel = 'Отмена', value = null } = {}) {
+        function showDialog(text, { ok = t('Да'), cancel = t('Отмена'), value = null } = {}) {
             closeDialog?.(null);
             return new Promise((resolve) => {
                 const box = document.getElementById('dialog'), input = document.getElementById('dialog-input');
@@ -4062,8 +4482,8 @@
             });
         }
         const ask = async (text, options) => !!await showDialog(text, options);
-        const askText = (text, value = '') => showDialog(text, { ok: 'Сохранить', value });
-        const notify = (text) => showDialog(text, { ok: 'Понятно', cancel: '' });
+        const askText = (text, value = '') => showDialog(text, { ok: t('Сохранить'), value });
+        const notify = (text) => showDialog(text, { ok: t('Понятно'), cancel: '' });
         
         
 // ---- Эмодзи: ряд недавних и большой список по стрелке ----
@@ -4389,13 +4809,13 @@ class House {
             async offerFlat(c) {
                 const me = this.me;
                 this.offered = c.id;
-                if (!await ask(`Переехать в квартиру ${c.label}? Текущая квартира №${this.myFlat()} станет ничейной.`,
-                    { ok: 'Переехать' }) || this.me !== me) return;
+                if (!await ask(t('Переехать в квартиру {0}? Текущая квартира №{1} станет ничейной.', c.label, this.myFlat()),
+                    { ok: t('Переехать') }) || this.me !== me) return;
                 const old = `f${this.myFlat()}`;
                 try {
                     await runTransaction(db, async (transaction) => {
                         const ref = doc(db, 'flats', c.id);
-                        if ((await transaction.get(ref)).exists()) throw new Error('Квартиру уже заняли');
+                        if ((await transaction.get(ref)).exists()) throw new Error(t('Квартиру уже заняли'));
                         transaction.set(ref, { owner: me.uid, username: me.username, guests: [], requests: [] });
                         transaction.delete(doc(db, 'flats', old));
                     });
@@ -4484,7 +4904,7 @@ class House {
                 $('map-mark').addEventListener('click', () => {
                     if (this.mark) this.mark = null;
                     else this.placing = !this.placing;
-                    $('map-mark').textContent = this.placing ? 'Нажмите на место на карте' : '📍 Поставить метку';
+                    $('map-mark').textContent = this.placing ? t('Нажмите на место на карте') : t('📍 Поставить метку');
                 });
                 canvas.addEventListener('wheel', (e) => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.2 : 1 / 1.2); }, { passive: false });
                 canvas.addEventListener('pointerdown', (e) => {
@@ -4514,7 +4934,7 @@ class House {
                         this.mark = { x: this.view.x + (e.clientX - box.left - box.width / 2) / unit(),
                             y: this.view.y + (e.clientY - box.top - box.height / 2) / unit() };
                         this.placing = false;
-                        $('map-mark').textContent = '✕ Убрать метку';
+                        $('map-mark').textContent = t('✕ Убрать метку');
                     }
                     points.delete(e.pointerId);
                 };
@@ -4541,7 +4961,7 @@ class House {
             kick() {
                 if (!this.me) return;
                 this.leave();
-                notify('Вас отключили: вы были не в сети 3 минуты');
+                notify(t('Вас отключили: вы были не в сети 3 минуты'));
             }
             
             enter(room = null, map = '', position = null) {
@@ -4564,7 +4984,7 @@ class House {
                 this.sent = 0;
                 this.homes = new Map();
                 this.awaySince = 0;
-                this.place = this.persistent ? 'В глобальной комнате, мегаполис' : this.hotel ? 'В глобальной комнате, отель' : this.ui.placeText?.() || '';
+                this.place = this.persistent ? t('В глобальной комнате, мегаполис') : this.hotel ? t('В глобальной комнате, отель') : this.ui.placeText?.() || '';
                 this.me.sid = Math.random().toString(36).slice(2);
                 this.music.start();
                 this.applySettings();
@@ -4604,7 +5024,7 @@ class House {
                     this.others = fresh;
                     // Открытый список приглашений обновляется, когда кто-то вошёл или вышел
                     if (changed && $('person-overlay').style.display === 'flex' &&
-                        $('person-title').textContent === 'Пригласить') this.ui.openRoomInvite();
+                        $('person-title').textContent === t('Пригласить')) this.ui.openRoomInvite();
                 }, (error) => { this.leave(); this.ui.showError(error); });
                 this.send();
                 this.last = performance.now();
@@ -4688,18 +5108,18 @@ class House {
                 const me = this.me;
                 const list = [];
                 if (me.pose) {
-                    list.push(['Встать', () => this.stand()]);
+                    list.push([t('Встать'), () => this.stand()]);
                 } else {
                     SPOTS.forEach(spot => {
                         // действовать можно только из того же дома
                         const same = CABINS.every(c => inCabin(c, me.x, me.y) === inCabin(c, spot.x, spot.y));
                         if (!same || Math.hypot(me.x - spot.x, me.y - spot.y) > 100) return;
                         if (spot.kind === 'fire') {
-                            list.push([this.roomState(spot.room).fire ? '🔥 Потушить камин' : '🔥 Зажечь камин', () => this.toggle(spot.room, 'fire')]);
+                            list.push([this.roomState(spot.room).fire ? t('🔥 Потушить камин') : t('🔥 Зажечь камин'), () => this.toggle(spot.room, 'fire')]);
                         } else if (spot.kind === 'light') {
-                            list.push([this.roomState(spot.room).light ? '💡 Выключить свет' : '💡 Включить свет', () => this.toggle(spot.room, 'light')]);
+                            list.push([this.roomState(spot.room).light ? t('💡 Выключить свет') : t('💡 Включить свет'), () => this.toggle(spot.room, 'light')]);
                         } else if (![...this.others.values()].some(o => o.pose && Math.hypot(o.tx - spot.x, o.ty - spot.y) < 30)) {
-                            list.push([spot.kind === 'sit' ? '🪑 Сесть' : '🛏️ Лечь', () => this.sit(spot)]);
+                            list.push([spot.kind === 'sit' ? t('🪑 Сесть') : t('🛏️ Лечь'), () => this.sit(spot)]);
                         }
                     });
                 }
@@ -4746,7 +5166,7 @@ class House {
                     const atDoor = !inCabin(c, me.x, me.y) && Math.hypot(me.x - c.x - c.w / 2, me.y - c.y + 30) < 130;
                     if (this.persistent && !home) {
                         if (c.id === 'mansion') {
-                            if (atDoor && me.username !== this.ui.adminName) items.push(['Владельца нет на сервере', []]);
+                            if (atDoor && me.username !== this.ui.adminName) items.push([t('Владельца нет на сервере'), []]);
                         } else if (!inCabin(c, me.x, me.y) && this.myFlat() !== '…' && this.offered !== c.id &&
                             Math.hypot(me.x - Math.max(c.door[0], Math.min(me.x, c.door[0] + c.door[2])),
                                 me.y - Math.max(c.door[1], Math.min(me.y, c.door[1] + c.door[3]))) < R + 8) {
@@ -4762,24 +5182,24 @@ class House {
                     if (home.owner === me.uid) {
                         home.requests.filter(uid => this.persistent || this.others.has(uid)).forEach(uid => {
                             const name = this.ui.nameOf(this.ui.users?.get(uid) || this.ui.profileOf(this.others.get(uid)?.username));
-                            items.push([`${name} просится к вам`, [
-                                ['Принять', () => updateDoc(ref, { requests: arrayRemove(uid), guests: arrayUnion(uid) }).catch(fail)],
-                                ['Отклонить', () => updateDoc(ref, { requests: arrayRemove(uid) }).catch(fail)]]]);
+                            items.push([t('{0} просится к вам', name), [
+                                [t('Принять'), () => updateDoc(ref, { requests: arrayRemove(uid), guests: arrayUnion(uid) }).catch(fail)],
+                                [t('Отклонить'), () => updateDoc(ref, { requests: arrayRemove(uid) }).catch(fail)]]]);
                         });
                     } else if (!home.guests.includes(me.uid) && !inCabin(c, me.x, me.y) &&
                         Math.hypot(me.x - c.x - c.w / 2, me.y - c.y + 30) < 130) {
                         const name = this.ui.nameOf(this.ui.profileOf(home.username));
                         if (this.persistent && !this.ui.isOnline(this.ui.users.get(home.owner) || {})) {
-                            items.push(['Владельца нет на сервере', []]);
+                            items.push([t('Владельца нет на сервере'), []]);
                             return;
                         }
                         items.push(home.requests.includes(me.uid)
-                            ? [`Ждём ответа: ${name}`, []]
-                            : [`Здесь живёт ${name}`, [['Попроситься', () =>
+                            ? [t('Ждём ответа: {0}', name), []]
+                            : [t('Здесь живёт {0}', name), [[t('Попроситься'), () =>
                                 updateDoc(ref, { requests: arrayUnion(me.uid) }).catch(fail)]]]);
                     }
                 });
-                if (this.persistent) items.push([`Ваша квартира №${this.myFlat()}`, []]);
+                if (this.persistent) items.push([t('Ваша квартира №{0}', this.myFlat()), []]);
                 const key = JSON.stringify(items.map(([text, buttons]) => [text, buttons.length]));
                 if (key === this.panelKey) return;
                 this.panelKey = key;
@@ -4893,7 +5313,7 @@ class House {
                 console.warn(error);
                 if (this.warned) return;
                 this.warned = true;
-                notify(`Голосовая связь не работает: ${error.code || error.message}`);
+                notify(t('Голосовая связь не работает: {0}', error.code || error.message));
             }
             
             // Если соединение не установилось за 15 секунд, пробуем заново
@@ -4906,12 +5326,12 @@ class House {
             voiceState() {
                 const states = [...this.peers.values()].map(peer => peer.pc.connectionState);
                 if (!states.length) return '';
-                if (states.includes('connected')) return 'Голос подключён';
+                if (states.includes('connected')) return t('Голос подключён');
                 // Без ответа собеседника дело в базе, с ответом — в сети
                 const answered = [...this.peers.values()].some(peer => peer.pc.remoteDescription);
-                if (!answered) return 'Ждём ответ собеседника...';
+                if (!answered) return t('Ждём ответ собеседника...');
                 return ICE.some(server => server.username)
-                    ? 'Соединяем голос...' : 'Сеть не пропускает голос: нужен TURN-сервер';
+                    ? t('Соединяем голос...') : t('Сеть не пропускает голос: нужен TURN-сервер');
             }
             
             // Где находится игрок: главный дом, один из домиков или улица
@@ -4971,7 +5391,7 @@ class House {
                     }
                     else stream.getTracks().forEach(track => track.stop());
                 } catch (error) {
-                    notify('Нет доступа к микрофону');
+                    notify(t('Нет доступа к микрофону'));
                 }
                 this.asking = false;
                 this.showMic();
@@ -5185,7 +5605,7 @@ class House {
                     g.fillStyle = '#e2bd6a';
                     g.fillRect(x + w / 2 + 24, y + 9, 7, 7);
                     const home = this.ownerOf(c.id);
-                    const label = home ? this.ui.nameOf(this.ui.profileOf(home.username)) : 'Свободен';
+                    const label = home ? this.ui.nameOf(this.ui.profileOf(home.username)) : t('Свободен');
                     g.font = 'bold 18px Nunito, sans-serif';
                     g.textAlign = 'center';
                     g.textBaseline = 'middle';
@@ -5216,7 +5636,7 @@ class House {
                     g.font = 'bold 64px Nunito, sans-serif';
                     g.fillText(c.label || String(101 + i), x + w / 2, y + h / 2 - 20);
                     g.font = 'bold 22px Nunito, sans-serif';
-                    g.fillText(c.id === 'mansion' ? '#ReTrain' : home ? this.ui.nameOf(this.ui.profileOf(home.username)) : 'Свободен', x + w / 2, y + h / 2 + 40);
+                    g.fillText(c.id === 'mansion' ? '#ReTrain' : home ? this.ui.nameOf(this.ui.profileOf(home.username)) : t('Свободен'), x + w / 2, y + h / 2 + 40);
                 });
             }
             
@@ -5320,7 +5740,7 @@ class House {
             }
             
             showMic() {
-                $('call-mic').textContent = this.mic ? '🎤 Микрофон включён' : '🔇 Микрофон выключен';
+                $('call-mic').textContent = this.mic ? t('🎤 Микрофон включён') : t('🔇 Микрофон выключен');
             }
             
             close() {
@@ -5395,7 +5815,7 @@ class House {
             setTimeout(() => {
                 window.close();
                 // веб-приложению не всегда разрешено закрыть себя самому
-                setTimeout(() => dialog('Смахните назад ещё раз, чтобы выйти', 'Понятно', ''), 300);
+                setTimeout(() => dialog(t('Смахните назад ещё раз, чтобы выйти'), t('Понятно'), ''), 300);
             }, 200);
         }
         document.addEventListener('click', (e) => {
@@ -5408,14 +5828,14 @@ class House {
             if (depth()) return history.back();
             const top = layers()[0];
             if (top) top();
-            else if (shown($('chat-page'))) dialog('Вы точно хотите закрыть чат?', 'Закрыть', 'Отмена', () => native.exitApp());
+            else if (shown($('chat-page'))) dialog(t('Вы точно хотите закрыть чат?'), t('Закрыть'), t('Отмена'), () => native.exitApp());
             else native.exitApp();
         });
         window.addEventListener('popstate', () => {
             if (leaving) return;
             const top = layers()[0];
             if (top) top();
-            else if (shown($('chat-page'))) dialog('Вы точно хотите закрыть чат?', 'Закрыть', 'Отмена', exit);
+            else if (shown($('chat-page'))) dialog(t('Вы точно хотите закрыть чат?'), t('Закрыть'), t('Отмена'), exit);
             else return history.back();
             setTimeout(fill, 50);
         });
