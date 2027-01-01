@@ -237,6 +237,22 @@
         .back-close { border: none; background: none; font-size: 18px; cursor: pointer; }
         .translation { margin-top: 6px; padding-top: 6px; border-top: 1px solid currentColor; }
         .translation small { display: block; opacity: .65; font-size: 11px; }
+        .me-card { text-align: center; padding: 22px 14px 6px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(180deg, #3a4a86 0, #4b3f7a 70px, var(--panel) 70px); }
+        .me-card .avatar { width: 104px; height: 104px; font-size: 38px; border: 4px solid var(--panel); }
+        .birthday-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); text-align: left; cursor: pointer; }
+        .birthday-row i { font-style: normal; font-size: 24px; }
+        .birthday-row span { flex: 1; min-width: 0; font-size: 12px; color: var(--muted); }
+        .birthday-row b { display: block; font-size: 15px; color: var(--text); }
+        .birthday-cake { text-align: center; font-size: 44px; }
+        .birthday-preview { min-height: 24px; margin: 4px 0 12px; text-align: center; font-weight: 800; color: var(--primary); }
+        .wheels { position: relative; display: grid; grid-template-columns: 1fr 1.7fr 1.2fr; gap: 6px; margin-bottom: 16px; padding: 0 6px; border: 1px solid var(--line); border-radius: 20px; background: var(--side); }
+        .wheels::before { content: ''; position: absolute; left: 6px; right: 6px; top: 80px; height: 40px; border-radius: 12px; background: var(--raised); }
+        .wheel { position: relative; height: 200px; overflow-y: auto; padding: 80px 0; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain;
+            -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); }
+        .wheel::-webkit-scrollbar { display: none; }
+        .wheel::after { content: ''; display: block; height: 80px; margin-bottom: -80px; }
+        .wheel-item { display: block; width: 100%; height: 40px; padding: 0; border: none; background: none; color: var(--muted); font-size: 16px; scroll-snap-align: center; cursor: pointer; }
+        .wheel-item.on { color: var(--text); font-size: 18px; font-weight: 800; }
         .message-row.flash .message { outline: 3px solid #ffd21f; }
         .win-back { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; padding: 0; border: none; border-radius: 50%; background: none; color: inherit; font-size: 24px; line-height: 1; cursor: pointer; }
         .win-back:hover, .win-back:focus-visible { background: rgba(255,255,255,.1); }
@@ -434,6 +450,21 @@
     <button id="house-chat-close" class="win-back" title="Назад к комнате" aria-label="Назад к комнате">←</button>
     <button id="call-pill" class="btn btn-success">📞 Идёт звонок, открыть</button>
     <div id="invite-banner" class="incoming" style="display: none;"></div>
+    <div id="birthday-overlay" class="profile-overlay" style="display: none;">
+        <div class="auth-container">
+            <div class="auth-header">
+                <button id="birthday-close" class="win-back" title="Назад" aria-label="Назад">←</button><h2>Дата рождения</h2></div>
+            <div class="auth-body">
+                <div class="birthday-cake">🎂</div>
+                <div id="bd-preview" class="birthday-preview"></div>
+                <div class="wheels"><div id="bd-day" class="wheel"></div><div id="bd-month" class="wheel"></div><div id="bd-year" class="wheel"></div></div>
+                <div class="profile-actions">
+                    <button id="bd-ok" class="btn btn-success">Сохранить</button>
+                    <button id="bd-remove" class="btn btn-danger">Убрать дату</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <div id="person-overlay" class="profile-overlay" style="display: none;">
         <div class="auth-container">
             <div class="auth-header">
@@ -617,7 +648,15 @@
 // ---- Языки ----
 // Ключ — русская фраза. Каждый новый текст оборачивайте в t('...') и добавляйте перевод сюда.
 (() => {
-    const EN = {"Перевести":"Translate",
+    const EN = {"Дата рождения":"Date of birth",
+"Не указана":"Not set",
+"Убрать дату":"Remove date",
+"Эта дата ещё не наступила":"This date is in the future",
+"{0} год":"{0} year old",
+"{0} года":"{0} years old",
+"{0} лет":"{0} years old",
+"Аккаунт":"Account",
+"Перевести":"Translate",
 "Скрыть перевод":"Hide translation",
 "Перевод Google":"Google translation",
 "Сообщение уже на вашем языке":"This message is already in your language",
@@ -1709,6 +1748,7 @@
                 body.appendChild(photo);
                 body.appendChild(this.makeName('profile-username', profile));
                 if (profile.about) body.appendChild(this.makeElement('div', 'about-text', profile.about));
+                if (profile.birthday) body.appendChild(this.makeElement('div', 'about-text', `🎂 ${this.birthdayText(profile.birthday)}`));
                 const place = this.makeElement('div', 'profile-username');
                 body.appendChild(place);
                 if (uid !== this.state.currentUser.uid) {
@@ -2032,7 +2072,7 @@
             // Перерисовывает имена, если сменились имя, фото или статус
             refreshPeople() {
                 const key = JSON.stringify([...this.users.values()]
-                    .map(u => [u.username, u.displayName, u.photo, this.isOnline(u), u.about, u.showOnline, u.dnd, u.sleep]));
+                    .map(u => [u.username, u.displayName, u.photo, this.isOnline(u), u.about, u.birthday, u.showOnline, u.dnd, u.sleep]));
                 if (key === this.usersKey) return;
                 this.usersKey = key;
                 const box = this.messagesContainer;
@@ -3038,6 +3078,12 @@
                         (on) => this.saveMine({ dnd: on })),
                     check(t('Режим сна'), t('Уведомления приходят без звука, окна вызовов не всплывают'), !!me.sleep,
                         (on) => this.saveMine({ sleep: on }))]);
+                title(t('Аккаунт'));
+                [[t('Изменить #'), 'name', 'btn'], [t('Изменить пароль'), 'password', 'btn'], [t('Удалить аккаунт'), 'delete', 'btn btn-danger']].forEach(([text, mode, style]) => {
+                    const action = this.makeElement('button', `${style} settings-btn`, text);
+                    action.addEventListener('click', () => this.openAccountForm(mode));
+                    box.appendChild(action);
+                });
             }
             
 // ---- Аккаунт: смена #, пароля и удаление ----
@@ -3138,24 +3184,93 @@
                 if (job?.from) await this.finishAccountJob(job.to === 'удалён', job.to);
             }
             
+// ---- Дата рождения: три прокручиваемых колонки, годы за последние сто лет ----
+            birthdayText(value) {
+                const [y, m, d] = String(value || '').split('-').map(Number);
+                if (!y || !m || !d) return '';
+                const now = new Date();
+                const age = now.getFullYear() - y - (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d) ? 1 : 0);
+                const form = new Intl.PluralRules(LANG).select(age);
+                const years = form === 'one' ? t('{0} год', age) : form === 'few' ? t('{0} года', age) : t('{0} лет', age);
+                const date = new Intl.DateTimeFormat(LANG, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+                    .format(Date.UTC(y, m - 1, d));
+                return `${date.replace(/ г\.$/, '')} · ${years}`;
+            }
+            
+            openBirthday() {
+                const me = this.myProfile();
+                const now = new Date(), last = now.getFullYear();
+                const [y, m, d] = (me.birthday || `${last - 18}-01-01`).split('-').map(Number);
+                const month = new Intl.DateTimeFormat(LANG, { month: 'long', timeZone: 'UTC' });
+                const years = Array.from({ length: 101 }, (_, i) => last - 100 + i);
+                const wheels = ['day', 'month', 'year'].map(name => $(`bd-${name}`));
+                const [dayBox, monthBox, yearBox] = wheels;
+                const index = (box) => Math.max(0, Math.min(box.children.length - 1, Math.round(box.scrollTop / 40)));
+                const picked = () => [years[index(yearBox)], index(monthBox) + 1, index(dayBox) + 1];
+                const fill = (box, labels) => {
+                    box.replaceChildren(...labels.map((label, i) => {
+                        const item = this.makeElement('button', 'wheel-item', label);
+                        item.addEventListener('click', () => box.scrollTo({ top: i * 40, behavior: 'smooth' }));
+                        return item;
+                    }));
+                };
+                const mark = () => {
+                    wheels.forEach(box => [...box.children].forEach((item, i) => item.classList.toggle('on', i === index(box))));
+                    const [year, mon, day] = picked();
+                    // в феврале и коротких месяцах лишних дней нет
+                    const count = new Date(year, mon, 0).getDate();
+                    if (dayBox.children.length !== count) {
+                        fill(dayBox, Array.from({ length: count }, (_, i) => i + 1));
+                        dayBox.scrollTop = (Math.min(day, count) - 1) * 40;
+                        return mark();
+                    }
+                    const date = new Date(year, mon - 1, day);
+                    $('bd-preview').textContent = date > now ? t('Эта дата ещё не наступила')
+                        : this.birthdayText(`${year}-${String(mon).padStart(2, '0')}-${String(day).padStart(2, '0')}`);
+                    $('bd-ok').disabled = date > now;
+                };
+                const save = async (value) => {
+                    if (await this.saveMine({ birthday: value })) $('birthday-overlay').style.display = 'none';
+                };
+                fill(yearBox, years);
+                fill(monthBox, Array.from({ length: 12 }, (_, i) => month.format(Date.UTC(2000, i, 1))));
+                fill(dayBox, Array.from({ length: new Date(y, m, 0).getDate() }, (_, i) => i + 1));
+                $('birthday-overlay').style.display = 'flex';
+                yearBox.scrollTop = years.indexOf(y) * 40;
+                monthBox.scrollTop = (m - 1) * 40;
+                dayBox.scrollTop = (d - 1) * 40;
+                wheels.forEach(box => box.onscroll = mark);
+                mark();
+                $('bd-remove').style.display = me.birthday ? '' : 'none';
+                $('bd-remove').onclick = () => save('');
+                $('bd-ok').onclick = () => {
+                    const [year, mon, day] = picked();
+                    save(`${year}-${String(mon).padStart(2, '0')}-${String(day).padStart(2, '0')}`);
+                };
+                $('birthday-close').onclick = () => $('birthday-overlay').style.display = 'none';
+            }
+            
             renderMyTab() {
                 if ($('tab-profile').style.display === 'none') return;
                 const me = this.myProfile();
                 const box = $('tab-profile');
                 box.innerHTML = '';
+                const card = this.makeElement('div', 'me-card');
                 const photo = this.makeElement('div', 'profile-photo');
                 photo.appendChild(this.makeAvatar(me));
-                box.appendChild(photo);
-                box.appendChild(this.makeName('profile-username', me));
-                box.appendChild(this.makeElement('div', 'about-text', me.about || t('О себе пока ничего нет')));
+                card.appendChild(photo);
+                card.appendChild(this.makeName('profile-username', me));
+                card.appendChild(this.makeElement('div', 'about-text', me.about || t('О себе пока ничего нет')));
+                box.appendChild(card);
+                const birthday = this.makeElement('button', 'birthday-row');
+                const words = this.makeElement('span', '', t('Дата рождения'));
+                words.appendChild(this.makeElement('b', '', this.birthdayText(me.birthday) || t('Не указана')));
+                birthday.append(this.makeElement('i', '', '🎂'), words, this.makeElement('i', '', '›'));
+                birthday.addEventListener('click', () => this.openBirthday());
+                box.appendChild(birthday);
                 const button = this.makeElement('button', 'btn settings-btn', t('Изменить имя и фото'));
                 button.addEventListener('click', () => this.openProfile());
                 box.appendChild(button);
-                [[t('Изменить #'), 'name', 'btn'], [t('Изменить пароль'), 'password', 'btn'], [t('Удалить аккаунт'), 'delete', 'btn btn-danger']].forEach(([text, mode, style]) => {
-                    const action = this.makeElement('button', `${style} settings-btn`, text);
-                    action.addEventListener('click', () => this.openAccountForm(mode));
-                    box.appendChild(action);
-                });
             }
             
             // Не беспокоить или сон: окна вызовов не показываются
